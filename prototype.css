@@ -1,0 +1,76 @@
+/* Original archived styles remain authoritative. Only local preview adjustments. */
+html { -webkit-text-size-adjust:100%; }
+body { margin:0; }
+[data-route]:focus-visible { outline:2px solid #ef3124; outline-offset:3px; }
+@media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms!important;transition-duration:.01ms!important; } }
+/* Keep products at their original size behind the movable offers sheet. */
+body[data-screen="home"] .qFbig { transform:none!important; width:100%; }
+/* Saved Swiper tracks need native horizontal scrolling without the bank runtime. */
+.swiper { overflow-x:auto!important; scrollbar-width:none; }
+.swiper:not(.prototype-swiper) > .swiper-wrapper { transform:none!important; }
+.swiper::-webkit-scrollbar { display:none; }
+body[data-screen="home"] .WrpN0 { opacity:1!important; }
+/* Every sheet wrapper fills the available space; only its content scrolls. */
+body[data-screen="home"] .EV7PD { top:0!important; height:100dvh!important; overflow:hidden; pointer-events:none; }
+body[data-screen="home"] .RGWna {
+  top:var(--prototype-sheet-top,476px)!important;
+  bottom:64px!important;
+  height:auto!important;
+  transform:none!important;
+  pointer-events:auto;
+  touch-action:auto;
+  transition:top 1s cubic-bezier(.21,1.29,.25,1.01);
+}
+body[data-screen="home"] .RGWna .rvMcU,
+body[data-screen="home"] .RGWna .cK65V { height:100%; min-height:0; touch-action:auto; }
+body[data-screen="home"] .wzVlA { height:100%!important; max-height:none!important; min-height:0; }
+body[data-screen="home"] .D20jK { flex:1; margin-top:0; height:auto!important; min-height:0; }
+body[data-screen="home"].sheet-dragging .RGWna { transition:none; }
+body[data-screen="home"] .wzVlA > .ohvjj { flex-shrink:0; cursor:grab; min-height:24px; touch-action:none; }
+body[data-screen="home"] .wzVlA > .ohvjj:active { cursor:grabbing; }
+@media(prefers-reduced-motion:reduce) { body[data-screen="home"] .RGWna {transition:none!important;} }
+.swiper { cursor:grab; touch-action:pan-x pan-y; -webkit-overflow-scrolling:touch; }
+.swiper.carousel-dragging { cursor:grabbing; scroll-behavior:auto!important; user-select:none; -webkit-user-select:none; }
+.swiper img { -webkit-user-drag:none; }
+.swiper:focus-visible {outline:2px solid #ef3124;outline-offset:-2px;}
+
+.prototype-carousel {cursor:grab;touch-action:pan-x pan-y;}
+.prototype-carousel.carousel-dragging {cursor:grabbing;scroll-behavior:auto!important;user-select:none;-webkit-user-select:none;}
+/* Section rhythm after moving tasks below services; use the archived spacing scale. */
+body[data-screen="benefits"] [data-test-id="gamification-carousel-container"] {
+  margin-top:var(--newclick-marketplace-ui-gap-32);
+}
+/* Content already ends with a 32px spacer. Reserve only the fixed navbar height. */
+body[data-screen="benefits"] [data-test-id="fakeFooter"] {
+  padding-bottom:64px;
+}
+/* Horizontal carousels must not create a nested vertical scroll area. */
+.swiper { overflow-y:hidden!important; }
+/* The sticky section tabs share the archived app's 600px desktop canvas. */
+body[data-screen="benefits"] .R0SUO.Osj0W {
+  max-width:600px;
+  margin-inline:auto;
+}
+
+/* Bank Swiper used JS dragging and pan-y; our offline carousels scroll natively. */
+.swiper.swiper-horizontal,
+.prototype-carousel { touch-action:pan-x pan-y!important; }
+/* The archived balance tooltip left a transparent 1000px hit area outside the card. */
+[data-test-id="balance-carousel"] .Nyzf5 { display:none; }
+
+/* Swiper owns transforms and pointer gestures; native rows retain regular scrolling. */
+.swiper.prototype-swiper { overflow:hidden!important; touch-action:pan-y!important; }
+.swiper.prototype-swiper > .swiper-wrapper { will-change:transform; }
+
+/* Official Alfa PrimaryTabListMobile; archived typography and Button. */
+.prototype-task-tabs { padding-top:16px; --font-family-system:"Alfa Interface Sans",system-ui,sans-serif; }
+body .prototype-task-tabs .prototype-alfa-tablist { display:flex; justify-content:center; }
+body .prototype-alfa-tablist button { font-family:"Alfa Interface Sans",system-ui,sans-serif; }
+.prototype-task-tabs [role="tab"]:focus-visible,
+[data-tasks-return]:focus-visible { outline:2px solid #ef3124; outline-offset:3px; }
+#tasks-panel[hidden], #rewards-panel[hidden] { display:none; }
+.prototype-rewards-empty { display:flex; flex-direction:column; align-items:center; text-align:center; padding:48px 16px 16px; gap:24px; min-height:calc(100dvh - 180px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)); }
+.prototype-rewards-placeholder { width:160px; height:160px; border-radius:16px; background:var(--newclick-marketplace-ui-color-light-bg-secondary, #f2f3f5); }
+.prototype-rewards-empty h2 { margin:0; }
+
+.prototype-rewards-empty [data-tasks-return] { margin-top:auto; }
