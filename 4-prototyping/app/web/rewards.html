@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Мои награды · Учебный прототип</title>
+  <link rel="stylesheet" href="rewards/screen.css">
+  <script type="module" src="rewards/screen.js"></script>
+</head>
+<body>
+  <div class="screen">
+    <header class="topbar">
+      <a class="back" href="tasks.html" aria-label="Назад к заданиям">
+        <img src="rewards/icons/back.svg" alt="">
+      </a>
+      <h1>Мои награды</h1>
+      <button class="metal" type="button" aria-pressed="false" aria-label="Красное кольцо" title="Сменить цвет кольца" disabled>
+        <img src="rewards/icons/search.svg" alt="">
+      </button>
+    </header>
+
+    <main>
+      <div class="collection">
+        <h2>Ваша коллекция</h2>
+        <p>1 награда</p>
+      </div>
+
+      <div class="stage">
+        <canvas width="390" height="440" aria-hidden="true"></canvas>
+        <button class="flip" type="button" aria-describedby="award" disabled>
+          <span class="hint">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12c0-3 4-5.5 9-5.5s9 2.5 9 5.5-4 5.5-9 5.5c-3.6 0-6.5-1.2-8-3"/>
+              <path d="M4 19v-4.5h4.5"/>
+            </svg>
+            Перевернуть брелок
+          </span>
+        </button>
+        <span class="sr-only" id="award" aria-live="polite">Кофеман</span>
+        <p class="unavailable" role="alert" hidden>Не удалось показать брелок. Попробуйте обновить страницу.</p>
+      </div>
+
+      <a class="tasks" href="tasks.html">К заданиям</a>
+    </main>
+
+    <nav aria-label="Основная навигация">
+      <a href="index.html"><span class="icon home"></span>Главный</a>
+      <span aria-disabled="true"><span class="icon payments"></span>Платежи</span>
+      <a href="benefits.html" aria-current="location"><span class="icon benefits"></span>Выгода</a>
+      <a href="history.html"><span class="icon history"></span>История</a>
+      <span aria-disabled="true"><span class="icon chats"></span>Чаты<span class="count">3</span></span>
+    </nav>
+  </div>
+</body>
+</html>
