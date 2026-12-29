@@ -5,6 +5,15 @@
   const art = card => card.querySelector('img:not(.task-period img)');
   const action = card => card.querySelector('.task-action, .tasks-promo-action');
 
+  const shopping = document.querySelector('[data-key="shopping"]');
+  function syncShopping() {
+    if (!sessionStorage.getItem('shopping-started')) return;
+    action(shopping).href = 'task-shopping.html';
+    shopping.querySelector('.task-condition').textContent = 'Выполнено 0 ₽ из 20 000 ₽';
+  }
+  syncShopping();
+  window.addEventListener('pageshow', syncShopping);
+
   const sheet = document.querySelector('.task-sheet');
   const submit = sheet.querySelector('.sheet-submit');
   const poison = document.querySelector('[data-key="poison"]');

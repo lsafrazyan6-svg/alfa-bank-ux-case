@@ -7,10 +7,15 @@
   <title>Мои награды · Учебный прототип</title>
   <link rel="stylesheet" href="assets/fe80d83bae016799c0d5.css">
   <link rel="stylesheet" href="rewards/screen.css">
-  <link rel="stylesheet" href="rewards/collection.css?v=368878">
+  <link rel="stylesheet" href="rewards/collection.css?v=368878-2">
   <script defer src="rewards/collection.js?v=368878"></script>
 </head>
-<body>
+<body class="reward-preview">
+  <aside class="reward-mode" aria-labelledby="prototype-states">
+    <h2 id="prototype-states">Стейты прототипа</h2>
+    <button type="button" data-empty="1" aria-pressed="true">Без наград</button>
+    <button type="button" data-empty="0" aria-pressed="false">С наградами</button>
+  </aside>
   <div class="screen rewards-screen">
     <header class="topbar">
       <a class="back" href="tasks.html" aria-label="Назад к заданиям">
@@ -21,10 +26,6 @@
         <img src="rewards/icons/search.svg" alt="">
       </button>
     </header>
-    <div class="reward-mode" role="group" aria-label="Состояние прототипа">
-      <button type="button" data-empty="1" aria-pressed="true">Без наград</button>
-      <button type="button" data-empty="0" aria-pressed="false">С наградами</button>
-    </div>
     <input type="search" id="reward-filter" hidden aria-label="Поиск наград" placeholder="Название награды">
 
     <main data-rewards-collection>
