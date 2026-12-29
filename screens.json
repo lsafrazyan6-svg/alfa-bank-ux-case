@@ -20,6 +20,11 @@
     "file": "tasks.html"
   },
   {
+    "id": "rewards",
+    "title": "Мои награды",
+    "file": "rewards.html"
+  },
+  {
     "id": "task-shopping",
     "title": "Задание на покупки",
     "file": "task-shopping.html"
