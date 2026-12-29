@@ -95,7 +95,7 @@
 }
 .rewards-grid img {
   width: min(100%, 144px);
-  height: clamp(96px, 15dvh, 144px);
+  height: clamp(88px, calc((100dvh - 510px) / 3), 144px);
   margin-bottom: 12px;
 }
 .rewards-grid time {
@@ -127,7 +127,7 @@
 }
 .rewards-empty p { color: var(--h-color-light-text-primary); line-height: 20px; letter-spacing: -.24px; }
 .rewards-screen .tasks {
-  margin: 0 var(--h-gap-16) var(--h-gap-24);
+  margin: var(--h-gap-8) var(--h-gap-16) var(--h-gap-24);
   border-radius: var(--h-border-radius-16);
   flex: none;
 }

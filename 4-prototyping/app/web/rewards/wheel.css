@@ -32,7 +32,7 @@ html {
   height: var(--h-size-m-height);
   padding: 0 var(--h-gap-4);
   color: var(--h-color-static-text-primary-inverted);
-  background: var(--h-color-light-bg-primary-inverted-alpha-12);
+  background: var(--h-color-light-bg-overlay);
   -webkit-backdrop-filter: blur(2px);
   backdrop-filter: blur(2px);
 }

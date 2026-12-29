@@ -22,3 +22,18 @@ html.iphone-preview, .iphone-preview body {
   height: calc(54px + var(--h-size-m-height));
   padding-top: 54px;
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-group(root),
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 210ms;
+    animation-timing-function: ease-out;
+  }
+}
+/* The outer desktop shell never participates in page animations. */
+html.iphone-preview { view-transition-name: none; }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+}
