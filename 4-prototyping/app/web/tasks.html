@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self' data:; connect-src 'none'; frame-src 'self'; base-uri 'none'; form-action 'none'">
   <title>Задания и награды · Учебный прототип</title>
   <link rel="stylesheet" href="assets/fe80d83bae016799c0d5.css">
   <link rel="stylesheet" href="rewards/screen.css">
@@ -12,7 +12,7 @@
   <script defer src="rewards/collection.js?v=368878"></script>
   <script defer src="rewards/shopping-state.js?v=368481"></script>
   <script defer src="rewards/tasks.js?v=368481"></script>
-</head>
+<link rel="stylesheet" href="device/runtime.css"><script src="device/preview.js"></script></head>
 <body data-screen="tasks">
   <div class="screen tasks-screen">
     <main>

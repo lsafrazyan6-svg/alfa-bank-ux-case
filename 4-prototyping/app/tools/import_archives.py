@@ -89,10 +89,12 @@ for name,arc in archives.items():
     if soup.title:soup.title.string=pages[name][1]+' · Учебный прототип'
     else:
         t=soup.new_tag('title');t.string=pages[name][1]+' · Учебный прототип';soup.head.append(t)
-    meta=soup.new_tag('meta');meta['http-equiv']='Content-Security-Policy';meta['content']="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'";soup.head.insert(0,meta)
+    meta=soup.new_tag('meta');meta['http-equiv']='Content-Security-Policy';meta['content']="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'none'; frame-src 'self'; base-uri 'none'; form-action 'none'";soup.head.insert(0,meta)
     charset=soup.new_tag('meta',charset='utf-8');soup.head.insert(0,charset)
     css=soup.new_tag('link',rel='stylesheet',href='prototype.css');soup.head.append(css)
     script=soup.new_tag('script',src='prototype.js?v=2',defer=True);soup.head.append(script)
+    soup.head.append(soup.new_tag('link',rel='stylesheet',href='device/runtime.css'))
+    soup.head.append(soup.new_tag('script',src='device/preview.js'))
     soup.body['data-screen']=name
     (OUT/(('index' if name=='home' else name)+'.html')).write_text(str(soup))
 screens = []
