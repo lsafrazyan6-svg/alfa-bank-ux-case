@@ -10,9 +10,6 @@
   const initialCondition = condition.textContent;
   function syncShopping() {
     const started = shoppingState.started;
-    const link = action(shopping);
-    link.textContent = started ? 'К заданию' : 'Начать задание';
-    link.setAttribute('aria-label', link.textContent + ' на покупки на 20 000 рублей');
     condition.textContent = started ? shoppingState.summary : initialCondition;
   }
   syncShopping();

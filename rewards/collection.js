@@ -1,11 +1,11 @@
 (() => {
   // Порядок и изображения из макетов. Месяцы получения — демонстрационные.
   const awards = [
-    ['shopping', 'За покупками', '2026-11'],
+    ['shopping', 'Покупатель', '2026-11'],
     ['coffee', 'Кофеман', '2026-10'],
-    ['sport', 'На старте', '2026-09'],
-    ['transport', 'Городской пассажир', '2026-08'],
-    ['travel', 'В полёте', '2026-07'],
+    ['sport', 'Спортсмен', '2026-09'],
+    ['transport', 'Пассажир', '2026-08'],
+    ['travel', 'Турист', '2026-07'],
     ['music', 'Меломан', '2026-06'],
   ];
   const requested = new URLSearchParams(location.search).get('empty');
@@ -98,7 +98,7 @@
 
   if (collection) {
     const grid = collection.querySelector('.rewards-grid');
-    const tasks = collection.querySelector('.tasks');
+    const tasks = document.querySelector('.rewards-screen .tasks');
     const back = document.querySelector('.rewards-screen .back');
     const emptyView = collection.querySelector('.rewards-empty');
     const options = document.querySelectorAll('.reward-mode button');
@@ -138,7 +138,7 @@
       for (const option of options) {
         option.setAttribute('aria-pressed', String(option.dataset.empty === value));
       }
-      emptyView.hidden = tasks.hidden = !empty;
+      emptyView.hidden = !empty;
       toggleSearch(false);
       if (save) {
         sessionStorage.setItem(key, value);

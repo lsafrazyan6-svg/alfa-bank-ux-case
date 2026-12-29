@@ -1,7 +1,35 @@
 // DOM version of mobile-app/src/mobile/{PhoneFrame,components,geometry}.
 (() => {
   const root = document.documentElement;
-  if (window !== top) {
+  // Only fade the app. The desktop bezel and prototype controls stay in place.
+  const embedded = window !== top;
+  if (embedded || !matchMedia('(min-width: 740px) and (hover: hover) and (pointer: fine)').matches) {
+    const enter = () => {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const targets = document.querySelectorAll('.wheel-screen, .wheel-actions, .rewards-screen');
+      for (const target of targets.length ? targets : [document.body]) {
+        target.animate([{ opacity: 0.45 }, { opacity: 1 }], { duration: 210, easing: 'ease-out' });
+      }
+    };
+    if ('onpagereveal' in window) {
+      window.addEventListener('pagereveal', event => {
+        // The iframe switches between a full-bleed header and a separate status bar.
+        // Native snapshots cannot cross that viewport-height change.
+        const fullBleed = url => /\/(?:tasks|task-wheel)\.html$/.test(new URL(url).pathname);
+        const changingHeight = embedded && document.referrer && fullBleed(document.referrer) !== fullBleed(location.href);
+        if (changingHeight && event.viewTransition) {
+          // Skipping intentionally rejects the snapshot readiness promise.
+          event.viewTransition.ready.catch(() => {});
+          event.viewTransition.skipTransition();
+        }
+        if (!event.viewTransition || changingHeight) enter();
+      });
+    } else {
+      document.addEventListener('DOMContentLoaded', enter, { once: true });
+      window.addEventListener('pageshow', event => { if (event.persisted) enter(); });
+    }
+  }
+  if (embedded) {
     if (window.name === 'alfa-iphone') root.classList.add('iphone-content');
     return;
   }
