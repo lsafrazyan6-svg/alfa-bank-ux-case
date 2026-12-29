@@ -44,7 +44,7 @@
     host.id = 'phone-stage';
     const stage = host.attachShadow({mode: 'open'});
     stage.innerHTML = `
-      <link rel="stylesheet" href="device/phone.css?v=scroll4">
+      <link rel="stylesheet" href="device/phone.css?v=scroll5">
       <div class="phone-device">
         <img class="phone-bezel" src="device/Bezel.png" alt="" draggable="false">
         <div class="device-screen" data-device="iphone">
@@ -101,10 +101,11 @@
       screen.classList.toggle('full-bleed', Boolean(hero));
       screen.dataset.page = page.body.dataset.screen || '';
       const updateStatus = () => {
-        screen.classList.toggle('light-content', Boolean(hero) && (page.body.dataset.screen === 'tasks' || view.scrollY < 22));
+        screen.classList.toggle('light-content', Boolean(hero) && (page.body.dataset.screen === 'tasks' ? !page.querySelector('.tasks-header.is-light') : view.scrollY < 22));
       };
       updateStatus();
-      view.addEventListener('scroll', updateStatus, {passive: true});
+      if (page.body.dataset.screen === 'tasks') view.addEventListener('task-header-change', updateStatus);
+      else view.addEventListener('scroll', updateStatus, {passive: true});
       controls.replaceChildren();
       const panel = page.querySelector('.reward-mode');
       if (!panel) return;
