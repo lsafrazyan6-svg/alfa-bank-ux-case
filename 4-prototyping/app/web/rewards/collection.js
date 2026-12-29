@@ -8,8 +8,11 @@
     ['travel', 'В полёте', '2026-07'],
     ['music', 'Меломан', '2026-06'],
   ];
-  const empty = new URLSearchParams(location.search).get('empty') === '1';
-  const query = empty ? '?empty=1' : '';
+  const requested = new URLSearchParams(location.search).get('empty');
+  const key = 'alfa-rewards-empty';
+  const explicit = requested === '0' || requested === '1';
+  const selected = explicit ? requested : sessionStorage.getItem(key);
+  const query = selected === null ? '' : '?empty=' + selected;
   const preview = document.querySelector('[data-rewards-preview]');
   const collection = document.querySelector('[data-rewards-collection]');
 
@@ -25,7 +28,7 @@
       label.textContent = title;
       if (compact) {
         const link = document.createElement('a');
-        link.href = 'rewards.html';
+        link.href = 'rewards.html?empty=0';
         link.append(image, label);
         item.append(link);
       } else {
@@ -72,7 +75,7 @@
       <h2><a href="rewards.html${query}">Награды<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
         <path fill="currentColor" d="M14 12l-5.5 5.5L10 19l7-7-7-7-1.5 1.5L14 12z"/>
       </svg></a></h2>`;
-    if (empty) {
+    if (selected === '1') {
       preview.insertAdjacentHTML('beforeend', `
         <a class="rewards-hint" href="rewards.html${query}">
           <span>Выполняйте задания, и ваши награды появятся здесь</span>
@@ -97,20 +100,70 @@
     const grid = collection.querySelector('.rewards-grid');
     const tasks = collection.querySelector('.tasks');
     const back = document.querySelector('.rewards-screen .back');
-    if (empty) {
-      grid.hidden = true;
-      collection.querySelector('.rewards-empty').hidden = false;
-      tasks.hidden = false;
-      tasks.href = back.href = 'tasks.html' + query;
-    } else {
-      renderAwards(grid, false);
+    const emptyView = collection.querySelector('.rewards-empty');
+    const options = document.querySelectorAll('.reward-mode button');
+    const search = document.querySelector('.rewards-search');
+    const filter = document.querySelector('#reward-filter');
+    const noResults = collection.querySelector('.no-results');
+    renderAwards(grid, false);
+
+    function applyFilter() {
+      const query = filter.value.trim().toLowerCase().replaceAll('ё', 'е');
+      for (const item of grid.children) {
+        item.hidden = !item.querySelector('span').textContent.toLowerCase().replaceAll('ё', 'е').includes(query);
+      }
+      noResults.hidden = !emptyView.hidden || Boolean(grid.querySelector('li:not([hidden])'));
+      grid.hidden = !emptyView.hidden || !noResults.hidden;
+      collection.scrollTop = 0;
     }
-    // Возвращаемся к тому же месту в списке, в том числе после свайпа.
-    if (document.referrer === back.href && history.length > 1) {
-      back.addEventListener('click', event => {
-        event.preventDefault();
-        history.back();
-      });
+
+    function toggleSearch(open) {
+      filter.hidden = !open;
+      search.setAttribute('aria-expanded', String(open));
+      filter.value = '';
+      if (open) filter.focus();
+      applyFilter();
     }
+    filter.addEventListener('input', applyFilter);
+    filter.addEventListener('keydown', event => {
+      if (event.key === 'Escape') {
+        toggleSearch(false);
+        search.focus();
+      }
+    });
+    search.addEventListener('click', () => toggleSearch(filter.hidden));
+
+    function showMode(value, save) {
+      const empty = value === '1';
+      for (const option of options) {
+        option.setAttribute('aria-pressed', String(option.dataset.empty === value));
+      }
+      emptyView.hidden = tasks.hidden = !empty;
+      toggleSearch(false);
+      if (save) {
+        sessionStorage.setItem(key, value);
+        const url = new URL(location.href);
+        url.searchParams.set('empty', value);
+        history.replaceState(history.state, '', url);
+      }
+      tasks.href = back.href = 'tasks.html' + (save ? '?empty=' + value : query);
+    }
+    showMode(selected ?? '1', explicit);
+    for (const option of options) {
+      option.addEventListener('click', () => showMode(option.dataset.empty, true));
+    }
+
+    // При совпадении состояния возвращаемся к прежней позиции в списке.
+    back.addEventListener('click', event => {
+      if (document.referrer !== back.href || history.length <= 1) return;
+      event.preventDefault();
+      history.back();
+    });
+  }
+
+  if (preview && !explicit) {
+    window.addEventListener('pageshow', event => {
+      if (event.persisted && selected !== sessionStorage.getItem(key)) location.reload();
+    });
   }
 })();
