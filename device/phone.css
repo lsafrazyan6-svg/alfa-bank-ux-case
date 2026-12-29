@@ -1,0 +1,137 @@
+@import "../rewards/collection.css?v=368878-2";
+/* Mobile-app template: iPhone frame, StatusBar and HomeIndicator. */
+
+.phone-device {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: top left;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.phone-bezel {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  z-index: 2;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
+.device-screen {
+  position: absolute;
+  overflow: hidden;
+  border-radius: 42px;
+  background: #ffffff;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+  z-index: 1;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.status-bar {
+  position: absolute;
+  z-index: 72;
+  top: 0;
+  right: 0;
+  left: 0;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  height: 54px;
+  padding: 10px 34px 0 36px;
+  background: transparent;
+  color: #050505;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+  pointer-events: none;
+}
+
+.status-time {
+  justify-self: start;
+  min-width: 58px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1;
+}
+
+.status-indicators {
+  display: flex;
+  align-items: center;
+  justify-self: end;
+}
+
+.status-indicator-svg {
+  display: block;
+}
+
+.status-indicator-svg[data-platform="ios"] {
+  width: 79px;
+  height: 13px;
+}
+
+.home-indicator-svg {
+  position: absolute;
+  z-index: 70;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: block;
+  width: 100%;
+  height: var(--device-safe-area-bottom, 34px);
+  pointer-events: none;
+}
+
+* { box-sizing: border-box; }
+.phone-device {
+  width: 511px;
+  height: 968px;
+  top: 50%;
+  left: 50%;
+  transform-origin: center;
+}
+.device-screen {
+  width: 393px;
+  height: 852px;
+  left: 59px;
+  top: 58px;
+}
+iframe {
+  position: absolute;
+  inset: 54px 0 34px;
+  border: none;
+  width: 100%;
+  height: 764px;
+  background: #fff;
+}
+.full-bleed iframe { top: 0; height: 818px; }
+.full-bleed:not(.light-content) .status-bar {
+  background: rgba(255,255,255,.93);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.light-content .status-bar { color: white; }
+.light-content .status-indicator-svg { filter: brightness(0) invert(1); }
+.controls { position: absolute; }
+.controls .reward-mode {
+  grid-template-columns: 1fr;
+  width: 184px;
+  margin: 0;
+  padding: 16px;
+  gap: 8px;
+  border-radius: 14px;
+}
+.reward-mode h2 { margin: 0 0 4px; }
+.reward-mode button { background-color: transparent; cursor: pointer; justify-content: flex-start; gap: 10px; }
+@media (max-width: 860px) {
+  .controls .reward-mode { width: 136px; padding: 8px; }
+  .controls .reward-mode button { gap: 4px; padding-inline: 6px; }
+}
+.device-screen:is([data-page="home"], [data-page^="cashback"]) .status-bar {
+  background: #f2f3f5;
+}

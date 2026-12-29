@@ -1,0 +1,24 @@
+/* Only the desktop wrapper changes the browser viewport. Mobile stays native. */
+html.iphone-preview, .iphone-preview body {
+  overflow: hidden !important;
+  background: #f2f3f5 !important;
+  margin: 0 !important;
+  height: 100% !important;
+  width: 100% !important;
+  transform: none !important;
+}
+.iphone-preview body > :not(#phone-stage) { display: none !important; }
+#phone-stage { position: fixed; inset: 0; overflow: hidden; }
+.iphone-content, .iphone-content * { scrollbar-width: none; }
+.iphone-content ::-webkit-scrollbar, .iphone-content::-webkit-scrollbar { display: none; }
+.iphone-content .reward-mode { display: none; }
+.iphone-content .reward-preview { grid-template-rows: minmax(0, 1fr); }
+.iphone-content .wheel-preview .wheel-screen { min-height: 100dvh; }
+.iphone-content .tasks-promo .topbar {
+  height: calc(54px + var(--header-height));
+  padding-top: 54px;
+}
+.iphone-content .wheel-hero header {
+  height: calc(54px + var(--h-size-m-height));
+  padding-top: 54px;
+}
