@@ -7,9 +7,11 @@
 
   const shopping = document.querySelector('[data-key="shopping"]');
   function syncShopping() {
-    if (!sessionStorage.getItem('shopping-started')) return;
-    action(shopping).href = 'task-shopping.html';
-    shopping.querySelector('.task-condition').textContent = 'Выполнено 0 ₽ из 20 000 ₽';
+    if (!shoppingState.started) return;
+    const link = action(shopping);
+    link.textContent = 'К заданию';
+    link.setAttribute('aria-label', 'К заданию на покупки на 20 000 рублей');
+    shopping.querySelector('.task-condition').textContent = shoppingState.summary;
   }
   syncShopping();
   window.addEventListener('pageshow', syncShopping);
