@@ -43,6 +43,9 @@ for url,(filename,data,mime) in resources.items():
 
 visual={'class','style','role','tabindex','width','height','viewbox','d','fill','stroke','stroke-width','stroke-linecap','stroke-linejoin','fill-rule','clip-rule','clip-path','opacity','transform','xmlns','x','y','x1','x2','y1','y2','cx','cy','r','rx','ry','points','offset','stop-color','stop-opacity','preserveaspectratio','gradientunits','gradienttransform','mask','filter','color','focusable','id','type','checked','disabled','data-test-id','data-gap-size','aria-current','aria-hidden','aria-expanded','data-layout','data-webview','data-position','data-sdui-side','data-devtools-swipe-zone','data-focus-guard','data-focus-lock-disabled'}
 for name,arc in archives.items():
+    # Keep the hand-built task list; its original illustrations still come from the archive.
+    if name == 'tasks' and (OUT/'tasks.html').exists():
+        continue
     main=arc['WebMainResource'];base=main.get('WebResourceURL','')
     soup=BeautifulSoup(main['WebResourceData'],'html.parser')
     for t in soup(['script','iframe','object','embed','base','noscript','form','textarea','foreignobject']):t.decompose()
@@ -92,5 +95,12 @@ for name,arc in archives.items():
     script=soup.new_tag('script',src='prototype.js?v=2',defer=True);soup.head.append(script)
     soup.body['data-screen']=name
     (OUT/(('index' if name=='home' else name)+'.html')).write_text(str(soup))
-(OUT/'screens.json').write_text(json.dumps([{ 'id':k,'title':v[1], 'file':('index' if k=='home' else k)+'.html'} for k,v in pages.items()],ensure_ascii=False,indent=2))
+screens = []
+for name, (_, title) in pages.items():
+    if name == 'task-shopping' and (OUT/'task-wheel.html').exists():
+        screens.append({'id': 'task-wheel', 'title': 'Задание на покупки — до старта', 'file': 'task-wheel.html'})
+    screens.append({'id': name, 'title': title, 'file': ('index' if name == 'home' else name) + '.html'})
+    if name == 'tasks' and (OUT/'rewards.html').exists():
+        screens.append({'id': 'rewards', 'title': 'Мои награды', 'file': 'rewards.html'})
+(OUT/'screens.json').write_text(json.dumps(screens, ensure_ascii=False, indent=2))
 print(f'Imported {len(pages)} screens, {len(resources)} local visual resources; no bank JavaScript copied.')

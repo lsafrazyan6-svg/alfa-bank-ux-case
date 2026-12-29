@@ -25,6 +25,11 @@
     "file": "rewards.html"
   },
   {
+    "id": "task-wheel",
+    "title": "Задание на покупки — до старта",
+    "file": "task-wheel.html"
+  },
+  {
     "id": "task-shopping",
     "title": "Задание на покупки",
     "file": "task-shopping.html"

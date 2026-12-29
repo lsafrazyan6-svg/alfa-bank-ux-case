@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Задание на покупки · Учебный прототип</title>
+  <link rel="stylesheet" href="assets/fe80d83bae016799c0d5.css">
+  <link rel="stylesheet" href="rewards/screen.css">
+  <link rel="stylesheet" href="rewards/wheel.css">
+  <script defer src="rewards/wheel.js"></script>
+</head>
+<body>
+  <main class="screen wheel-screen">
+    <section class="wheel-hero">
+      <img class="wheel-banner" src="rewards/wheel-header.png" width="402" height="483" alt="" fetchpriority="high">
+      <header>
+        <a href="tasks.html" class="back" aria-label="Назад к заданиям"><img src="rewards/icons/back-inverted.svg" alt=""></a>
+        <h1 class="AR7aD">Задание на покупки</h1>
+      </header>
+      <p class="wheel-period AR7aD"><img src="rewards/icons/calendar.svg" alt="">С 1 по 30 ноября включительно</p>
+      <h2 class="sUa58">До 3&nbsp;000&nbsp;₽ за покупки</h2>
+    </section>
+    <section class="wheel-content LMSfO" aria-labelledby="terms-title">
+      <p>Потратьте 20&nbsp;000&nbsp;₽ на любые покупки и&nbsp;получите попытку прокрутить барабан с&nbsp;гарантированным денежным призом до&nbsp;3000&nbsp;₽.</p>
+      <h2 class="ffL_L" id="terms-title">Условия задания</h2>
+      <ol>
+        <li>Оплачивайте покупки картой Альфа-Банка. Суммы покупок складываются</li>
+        <li>Когда потратите 20&nbsp;000&nbsp;₽, прокрутите барабан в разделе «Мои награды»</li>
+      </ol>
+      <p>Учитываются все покупки, кроме операций <button class="text-link" aria-haspopup="dialog" aria-controls="exceptions">из списка исключений</button> (переводы, погашение кредитов и т. д.)</p>
+      <button class="text-link rules" aria-haspopup="dialog" aria-controls="rules">Правила акции</button>
+      <a class="uQ7q9 YzjDN RsffR YIVMK start" href="task-shopping.html">Начать задание</a>
+    </section>
+    <dialog id="exceptions" aria-labelledby="exceptions-label">
+      <h2 id="exceptions-label" class="ffL_L">Исключения</h2>
+      <p>Не учитываются переводы, погашение кредитов, покупки по СБП и QR-коду, в Альфа-Заправках и операции из списка МСС-исключений.</p>
+      <p class="notice">В прототипе приведены только примеры исключений.</p>
+      <form method="dialog"><button class="uQ7q9 YzjDN RsffR Us4lw">Закрыть</button></form>
+    </dialog>
+    <dialog id="rules" aria-labelledby="rules-label">
+      <h2 id="rules-label" class="ffL_L">Правила акции</h2>
+      <p>С 1 по 30 ноября включительно оплатите картой Альфа-Банка покупки на сумму от 20&nbsp;000&nbsp;₽. После выполнения задания в разделе «Мои награды» появится барабан с гарантированным призом до 3&nbsp;000&nbsp;₽.</p>
+      <p class="notice">В прототипе приведены краткие условия акции.</p>
+      <form method="dialog"><button class="uQ7q9 YzjDN RsffR Us4lw">Закрыть</button></form>
+    </dialog>
+  </main>
+</body>
+</html>

@@ -226,3 +226,13 @@ body:has(dialog[open]) { overflow: hidden; }
   border-bottom: 1px solid var(--h-color-light-bg-tertiary);
 }
 .search-results img { width: 48px; height: 48px; object-fit: contain; }
+
+/* Часть иллюстрации барабана выступает над областью карточки. */
+.task-card[data-key="shopping"] a::before {
+  content: "";
+  position: absolute;
+  inset: -21px 4.5% auto auto;
+  width: var(--art-size);
+  height: var(--art-size);
+  border-radius: var(--h-border-radius-circle);
+}
