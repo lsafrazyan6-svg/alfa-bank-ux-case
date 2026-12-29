@@ -8,11 +8,6 @@
   const sheet = document.querySelector('.task-sheet');
   const submit = sheet.querySelector('.sheet-submit');
   const poison = document.querySelector('[data-key="poison"]');
-  function syncStarted() {
-    if (sessionStorage.getItem('poison-started')) action(poison).textContent = 'К заданию';
-  }
-  syncStarted();
-  window.addEventListener('pageshow', syncStarted);
   function showDetails(card) {
     const canStart = card === poison && !sessionStorage.getItem('poison-started');
     sheet.querySelector('.sheet-art').src = art(card).src;
@@ -23,7 +18,6 @@
     submit.onclick = () => {
       if (canStart) {
         sessionStorage.setItem('poison-started', '1');
-        syncStarted();
       }
       sheet.close();
     };

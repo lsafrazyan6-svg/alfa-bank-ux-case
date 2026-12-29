@@ -29,7 +29,7 @@
   inset: 0 0 auto;
   height: var(--header-height);
   padding: 0 14px 0 6px;
-  background: var(--h-color-light-bg-primary-inverted-alpha-20, rgb(18 18 19 / 20%));
+  background: var(--h-color-light-bg-primary-inverted-alpha-20);
   -webkit-backdrop-filter: blur(7px);
   backdrop-filter: blur(7px);
   z-index: 1;
@@ -40,11 +40,12 @@
   display: flex;
   align-items: center;
   gap: var(--h-gap-8);
-  letter-spacing: -.24px;
 }
+.task-period { letter-spacing: -.24px; }
 .tasks-promo .task-period {
   font-weight: 500;
-  font-size: clamp(14px, 4cqw, 16px);
+  letter-spacing: .17px;
+  font-size: 16px;
 }
 .tasks-promo h2 {
   margin-top: var(--h-gap-8);
@@ -59,7 +60,6 @@
   min-height: 44px;
   gap: var(--h-gap-4);
 }
-
 
 .tasks-list {
   display: grid;
@@ -85,8 +85,8 @@
 .task-card h2 {
   margin-top: calc(var(--art-size) - var(--inset) - 43px);
   font-size: clamp(20px, 6cqw, 24px);
-  line-height: 1.22;
   letter-spacing: -.035em;
+  line-height: 1.33;
 }
 .task-condition {
   margin-top: var(--h-gap-8);
@@ -95,10 +95,8 @@
 }
 .task-card .task-action {
   margin-top: var(--h-gap-12);
-  min-height: 40px;
-  padding-inline: var(--h-gap-12);
+
   border-radius: var(--h-border-radius-16);
-  transition: none;
 }
 .task-card a::after {
   content: "";
@@ -158,8 +156,24 @@
   position: absolute;
   left: 50%;
   transform: translateX(-50%);
-  bottom: 15px;
+  bottom: 25px;
+  display: flex;
+  gap: var(--h-gap-8);
   pointer-events: none;
+}
+/* Marketplace PageIndicatorBullet, inverted (543049240176e36ca4cf.css,
+   .XUtKA, .H_Oum, .H_Oum.JKtRf). Reuse the host's matching --h tokens. */
+.promo-dots span {
+  width: var(--h-gap-8);
+  height: var(--h-gap-8);
+  border-radius: var(--h-border-radius-circle);
+  background: var(--h-color-light-neutral-translucent-300-inverted);
+}
+.promo-dots .current {
+  background: var(--h-color-light-neutral-translucent-1300-inverted);
+}
+@container (max-width: 355px) {
+  .tasks-promo .task-period { font-size: 14px; letter-spacing: .07px; }
 }
 
 body:has(dialog[open]) { overflow: hidden; }
@@ -184,7 +198,7 @@ body:has(dialog[open]) { overflow: hidden; }
   font-size: 28px;
   color: var(--h-color-light-text-secondary);
 }
-.tasks-screen dialog h2 { font-size: 24px; line-height: 30px; letter-spacing: -.5px; margin-right: 32px; }
+.tasks-screen dialog h2 { margin-right: 32px; }
 .sheet-art { width: 120px; height: 120px; object-fit: contain; display: block; margin: auto auto 12px; }
 .task-sheet .task-period { margin-top: var(--h-gap-16); }
 .task-sheet .task-condition { text-wrap: initial; }
