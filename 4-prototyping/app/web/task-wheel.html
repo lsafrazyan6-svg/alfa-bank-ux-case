@@ -7,11 +7,18 @@
   <title>Задание на покупки · Учебный прототип</title>
   <link rel="stylesheet" href="assets/fe80d83bae016799c0d5.css">
   <link rel="stylesheet" href="rewards/screen.css">
-  <link rel="stylesheet" href="rewards/wheel.css?v=368209">
-  <script defer src="rewards/shopping-state.js?v=368209"></script>
-  <script defer src="rewards/wheel.js?v=368209"></script>
+  <link rel="stylesheet" href="rewards/collection.css?v=368878-2">
+  <link rel="stylesheet" href="rewards/wheel.css?v=368481">
+  <script defer src="rewards/shopping-state.js?v=368481"></script>
+  <script defer src="rewards/wheel.js?v=368481"></script>
 </head>
-<body>
+<body class="wheel-preview">
+  <aside class="reward-mode" aria-labelledby="prototype-states">
+    <h2 id="prototype-states">Стейты прототипа</h2>
+    <button type="button" data-mode="initial" aria-pressed="true">До старта</button>
+    <button type="button" data-mode="active" aria-pressed="false">В процессе</button>
+    <button type="button" data-mode="banner" aria-pressed="false">С баннером</button>
+  </aside>
   <main class="screen wheel-screen">
     <section class="wheel-hero">
       <img class="wheel-banner" src="rewards/wheel-header.png" width="402" height="483" alt="" fetchpriority="high">
@@ -30,6 +37,11 @@
         </div>
       </div>
     </section>
+    <section class="samokat" aria-labelledby="offer-title" hidden>
+      <h2 id="offer-title">И это зачтётся!</h2>
+      <p>Собрали корзину на основе ваших привычных покупок. Сумму заказа учтём в задании</p>
+      <button class="uQ7q9 EuL0w RsffR Sbi1J" type="button" aria-haspopup="dialog" aria-controls="offer">Перейти в Самокат</button>
+    </section>
     <section class="wheel-content LMSfO" aria-labelledby="terms-title">
       <p>Потратьте 20&nbsp;000&nbsp;₽ на любые покупки и&nbsp;получите попытку прокрутить барабан с&nbsp;гарантированным денежным призом до&nbsp;3000&nbsp;₽.</p>
       <h2 class="ffL_L" id="terms-title">Условия задания</h2>
@@ -39,9 +51,12 @@
       </ol>
       <p>Учитываются все покупки, кроме операций <button class="text-link" aria-haspopup="dialog" aria-controls="exceptions">из списка исключений</button> (переводы, погашение кредитов и т. д.)</p>
       <button class="text-link rules" aria-haspopup="dialog" aria-controls="rules">Правила акции</button>
-      <button type="button" class="uQ7q9 YzjDN RsffR YIVMK start">Начать задание</button>
-      <a class="uQ7q9 YzjDN RsffR hdxO5 purchases" href="history.html" hidden>К покупкам</a>
     </section>
+    <dialog id="offer" aria-labelledby="offer-label">
+      <h2 id="offer-label" class="ffL_L">Переход в Самокат</h2>
+      <p>В приложении здесь открылась бы корзина Самоката. В учебном прототипе заказать продукты нельзя.</p>
+      <form method="dialog"><button class="uQ7q9 YzjDN RsffR Us4lw">К заданию</button></form>
+    </dialog>
     <dialog id="exceptions" aria-labelledby="exceptions-label">
       <h2 id="exceptions-label" class="ffL_L">Исключения</h2>
       <p>Не учитываются переводы, погашение кредитов, покупки по СБП и QR-коду, в Альфа-Заправках и операции из списка МСС-исключений.</p>
@@ -55,5 +70,9 @@
       <form method="dialog"><button class="uQ7q9 YzjDN RsffR Us4lw">Закрыть</button></form>
     </dialog>
   </main>
+  <footer class="wheel-actions">
+    <button type="button" class="uQ7q9 YzjDN RsffR YIVMK start">Начать задание</button>
+    <a class="uQ7q9 YzjDN RsffR hdxO5 purchases" href="history.html" hidden>К покупкам</a>
+  </footer>
 </body>
 </html>

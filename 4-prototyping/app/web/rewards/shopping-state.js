@@ -5,10 +5,18 @@ const shoppingState = (() => {
   const rubles = n => String(n).replace(/(\d)(?=\d{3}$)/, '$1\u00a0') + '\u00a0₽';
   const currentLabel = rubles(amount);
   const targetLabel = rubles(goal);
+  const key = 'shopping-started';
   return {
     amount, goal, currentLabel, targetLabel,
     summary: currentLabel + ' из ' + targetLabel,
-    get started() { return sessionStorage.getItem('shopping-started') === '1'; },
-    begin() { sessionStorage.setItem('shopping-started', '1'); },
+    get mode() {
+      const saved = sessionStorage.getItem(key);
+      return saved === 'banner' ? 'banner' : saved === '1' ? 'active' : 'initial';
+    },
+    get started() { return this.mode !== 'initial'; },
+    setMode(mode) {
+      if (mode === 'initial') sessionStorage.removeItem(key);
+      else sessionStorage.setItem(key, mode === 'banner' ? 'banner' : '1');
+    },
   };
 })();

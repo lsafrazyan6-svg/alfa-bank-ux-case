@@ -6,12 +6,14 @@
   const action = card => card.querySelector('.task-action, .tasks-promo-action');
 
   const shopping = document.querySelector('[data-key="shopping"]');
+  const condition = shopping.querySelector('.task-condition');
+  const initialCondition = condition.textContent;
   function syncShopping() {
-    if (!shoppingState.started) return;
+    const started = shoppingState.started;
     const link = action(shopping);
-    link.textContent = 'К заданию';
-    link.setAttribute('aria-label', 'К заданию на покупки на 20 000 рублей');
-    shopping.querySelector('.task-condition').textContent = shoppingState.summary;
+    link.textContent = started ? 'К заданию' : 'Начать задание';
+    link.setAttribute('aria-label', link.textContent + ' на покупки на 20 000 рублей');
+    condition.textContent = started ? shoppingState.summary : initialCondition;
   }
   syncShopping();
   window.addEventListener('pageshow', syncShopping);
