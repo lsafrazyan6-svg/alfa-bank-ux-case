@@ -5,7 +5,6 @@
 }
 
 .tasks-promo {
-  --header-height: 64px;
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -24,16 +23,23 @@
   object-position: 50% 83.4%;
   opacity: .9;
 }
-.tasks-promo .topbar {
-  position: absolute;
+.tasks-header {
+  position: fixed;
+  width: 100%;
+  margin-inline: auto;
+  color: var(--h-color-static-text-primary-inverted);
   inset: 0 0 auto;
-  height: var(--header-height);
-  padding: 0 14px 0 6px;
+  height: calc(64px + env(safe-area-inset-top, 0px));
+  padding: env(safe-area-inset-top, 0px) 14px 0 6px;
   background: var(--h-color-light-bg-overlay);
   -webkit-backdrop-filter: blur(7px);
   backdrop-filter: blur(7px);
   z-index: 1;
 }
+@media (min-width: 500px) {
+  .tasks-header { max-width: 402px; }
+}
+html:has(.tasks-header) { scroll-padding-top: calc(72px + env(safe-area-inset-top, 0px)); }
 .tasks-search { justify-self: end; }
 .task-period,
 .tasks-promo-action {
@@ -120,19 +126,23 @@
   padding: var(--h-gap-4) var(--h-gap-12) 0 var(--h-gap-16);
 }
 [data-rewards-preview] h2 svg { margin: 0; }
-.rewards-row {
-  --item-gap: 4px;
-  padding: 0;
-  margin-inline: var(--h-gap-8);
-  scroll-snap-type: x proximity;
+.tasks-screen .rewards-row {
+  --item-gap: 0px;
+  --columns: 4;
+  max-width: 392px;
+  margin-inline: auto;
+  scroll-snap-type: x mandatory;
 }
-.rewards-row li {
-  flex-basis: calc((100% - var(--item-gap)) / 2);
+.tasks-screen .rewards-row li {
+  flex-basis: calc(100% / var(--columns));
   scroll-snap-align: start;
 }
-.rewards-row.is-dragging { scroll-snap-type: none; }
-.rewards-row img { mix-blend-mode: multiply; width: min(100%, 16cqw); height: 16cqw; max-height: 68px; }
-.rewards-row a { white-space: nowrap; }
+.tasks-screen .rewards-row.is-dragging { scroll-snap-type: none; }
+.rewards-row img { mix-blend-mode: multiply; width: calc(100% - 28px); height: auto; aspect-ratio: 1; }
+.rewards-row a span { text-wrap: balance; }
+@container (max-width: 369px) {
+  .tasks-screen .rewards-row { --columns: 3; max-width: 294px; }
+}
 .rewards-hint { margin-top: 0; }
 .rewards-hint img { mix-blend-mode: multiply; }
 .tasks-screen :is(button,a,input):focus-visible {

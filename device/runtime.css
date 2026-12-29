@@ -14,8 +14,10 @@ html.iphone-preview, .iphone-preview body {
 .iphone-content .reward-mode { display: none; }
 .iphone-content .reward-preview { grid-template-rows: minmax(0, 1fr); }
 .iphone-content .wheel-preview .wheel-screen { min-height: 100dvh; }
-.iphone-content .tasks-promo .topbar {
-  height: calc(54px + var(--header-height));
+.iphone-content .tasks-screen { padding-bottom: 34px; }
+html.iphone-content:has(.tasks-header) { scroll-padding-top: 126px; }
+.iphone-content .tasks-header {
+  height: 118px;
   padding-top: 54px;
 }
 .iphone-content .wheel-hero header {
