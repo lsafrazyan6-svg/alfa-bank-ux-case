@@ -127,7 +127,7 @@
   scroll-snap-type: x proximity;
 }
 .rewards-row li {
-  flex-basis: calc((100% - 3 * var(--item-gap)) / 4);
+  flex-basis: calc((100% - var(--item-gap)) / 2);
   scroll-snap-align: start;
 }
 .rewards-row.is-dragging { scroll-snap-type: none; }
@@ -135,9 +135,6 @@
 .rewards-row a { white-space: nowrap; }
 .rewards-hint { margin-top: 0; }
 .rewards-hint img { mix-blend-mode: multiply; }
-@media (max-width: 369px) {
-  .rewards-row li { flex-basis: calc((100% - 2 * var(--item-gap)) / 3); }
-}
 .tasks-screen :is(button,a,input):focus-visible {
   outline: 2px solid var(--h-focus-color);
   outline-offset: -2px;
