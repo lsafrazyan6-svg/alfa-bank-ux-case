@@ -98,7 +98,7 @@ for name,arc in archives.items():
 screens = []
 for name, (_, title) in pages.items():
     if name == 'task-shopping' and (OUT/'task-wheel.html').exists():
-        screens.append({'id': 'task-wheel', 'title': 'Задание на покупки — до старта', 'file': 'task-wheel.html'})
+        screens.append({'id': 'task-wheel', 'title': 'Барабан — условия и прогресс', 'file': 'task-wheel.html'})
     screens.append({'id': name, 'title': title, 'file': ('index' if name == 'home' else name) + '.html'})
     if name == 'tasks' and (OUT/'rewards.html').exists():
         screens.append({'id': 'rewards', 'title': 'Мои награды', 'file': 'rewards.html'})

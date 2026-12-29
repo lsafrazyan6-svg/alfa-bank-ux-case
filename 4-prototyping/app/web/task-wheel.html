@@ -7,8 +7,9 @@
   <title>Задание на покупки · Учебный прототип</title>
   <link rel="stylesheet" href="assets/fe80d83bae016799c0d5.css">
   <link rel="stylesheet" href="rewards/screen.css">
-  <link rel="stylesheet" href="rewards/wheel.css">
-  <script defer src="rewards/wheel.js"></script>
+  <link rel="stylesheet" href="rewards/wheel.css?v=368209">
+  <script defer src="rewards/shopping-state.js?v=368209"></script>
+  <script defer src="rewards/wheel.js?v=368209"></script>
 </head>
 <body>
   <main class="screen wheel-screen">
@@ -20,17 +21,26 @@
       </header>
       <p class="wheel-period AR7aD"><img src="rewards/icons/calendar.svg" alt="">С 1 по 30 ноября включительно</p>
       <h2 class="sUa58">До 3&nbsp;000&nbsp;₽ за покупки</h2>
+      <div class="wheel-progress" hidden>
+        <progress aria-label="Сумма покупок"></progress>
+        <div class="wheel-amounts AR7aD">
+          <span>0 ₽</span>
+          <span class="current-amount"></span>
+          <span class="target-amount"></span>
+        </div>
+      </div>
     </section>
     <section class="wheel-content LMSfO" aria-labelledby="terms-title">
       <p>Потратьте 20&nbsp;000&nbsp;₽ на любые покупки и&nbsp;получите попытку прокрутить барабан с&nbsp;гарантированным денежным призом до&nbsp;3000&nbsp;₽.</p>
       <h2 class="ffL_L" id="terms-title">Условия задания</h2>
       <ol>
-        <li>Оплачивайте покупки картой Альфа-Банка. Суммы покупок складываются</li>
-        <li>Когда потратите 20&nbsp;000&nbsp;₽, прокрутите барабан в разделе «Мои награды»</li>
+        <li>Оплачивайте <span class="active-copy" hidden>любые </span>покупки картой Альфа-Банка. Суммы покупок складываются</li>
+        <li>Когда потратите 20&nbsp;000&nbsp;₽, прокрутите барабан в разделе «Мои награды»<span class="active-copy" hidden> или в карте задания</span></li>
       </ol>
       <p>Учитываются все покупки, кроме операций <button class="text-link" aria-haspopup="dialog" aria-controls="exceptions">из списка исключений</button> (переводы, погашение кредитов и т. д.)</p>
       <button class="text-link rules" aria-haspopup="dialog" aria-controls="rules">Правила акции</button>
-      <a class="uQ7q9 YzjDN RsffR YIVMK start" href="task-shopping.html">Начать задание</a>
+      <button type="button" class="uQ7q9 YzjDN RsffR YIVMK start">Начать задание</button>
+      <a class="uQ7q9 YzjDN RsffR hdxO5 purchases" href="history.html" hidden>К покупкам</a>
     </section>
     <dialog id="exceptions" aria-labelledby="exceptions-label">
       <h2 id="exceptions-label" class="ffL_L">Исключения</h2>
