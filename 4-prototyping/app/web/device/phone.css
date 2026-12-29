@@ -110,6 +110,7 @@ iframe {
   background: #fff;
 }
 .full-bleed iframe { top: 0; height: 818px; }
+.device-screen[data-page="tasks"] iframe { height: 852px; bottom: 0; }
 .full-bleed:not(.light-content) .status-bar {
   background: rgba(255,255,255,.93);
   backdrop-filter: blur(12px);

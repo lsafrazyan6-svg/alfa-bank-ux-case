@@ -93,8 +93,8 @@ for name,arc in archives.items():
     charset=soup.new_tag('meta',charset='utf-8');soup.head.insert(0,charset)
     css=soup.new_tag('link',rel='stylesheet',href='prototype.css');soup.head.append(css)
     script=soup.new_tag('script',src='prototype.js?v=2',defer=True);soup.head.append(script)
-    soup.head.append(soup.new_tag('link',rel='stylesheet',href='device/runtime.css?v=states3'))
-    soup.head.append(soup.new_tag('script',src='device/preview.js?v=states3'))
+    soup.head.append(soup.new_tag('link',rel='stylesheet',href='device/runtime.css?v=scroll4'))
+    soup.head.append(soup.new_tag('script',src='device/preview.js?v=scroll4'))
     soup.body['data-screen']=name
     (OUT/(('index' if name=='home' else name)+'.html')).write_text(str(soup))
 screens = []

@@ -15,8 +15,8 @@
       window.addEventListener('pagereveal', event => {
         // The iframe switches between a full-bleed header and a separate status bar.
         // Native snapshots cannot cross that viewport-height change.
-        const fullBleed = url => /\/(?:tasks|task-wheel)\.html$/.test(new URL(url).pathname);
-        const changingHeight = embedded && document.referrer && fullBleed(document.referrer) !== fullBleed(location.href);
+        const layout = url => new URL(url).pathname.match(/\/(tasks|task-wheel)\.html$/)?.[1];
+        const changingHeight = embedded && document.referrer && layout(document.referrer) !== layout(location.href);
         if (changingHeight && event.viewTransition) {
           // Skipping intentionally rejects the snapshot readiness promise.
           event.viewTransition.ready.catch(() => {});
@@ -44,7 +44,7 @@
     host.id = 'phone-stage';
     const stage = host.attachShadow({mode: 'open'});
     stage.innerHTML = `
-      <link rel="stylesheet" href="device/phone.css">
+      <link rel="stylesheet" href="device/phone.css?v=scroll4">
       <div class="phone-device">
         <img class="phone-bezel" src="device/Bezel.png" alt="" draggable="false">
         <div class="device-screen" data-device="iphone">
@@ -101,7 +101,7 @@
       screen.classList.toggle('full-bleed', Boolean(hero));
       screen.dataset.page = page.body.dataset.screen || '';
       const updateStatus = () => {
-        screen.classList.toggle('light-content', Boolean(hero) && view.scrollY < 22);
+        screen.classList.toggle('light-content', Boolean(hero) && (page.body.dataset.screen === 'tasks' || view.scrollY < 22));
       };
       updateStatus();
       view.addEventListener('scroll', updateStatus, {passive: true});
