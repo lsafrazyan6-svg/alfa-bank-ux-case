@@ -1,5 +1,18 @@
 (() => {
   const train = document.querySelector('.train');
+  const header = document.querySelector('.tasks-header');
+  const promo = document.querySelector('.tasks-promo');
+  function syncHeader() {
+    const light = promo.getBoundingClientRect().bottom <= header.offsetHeight / 2;
+    if (header.classList.contains('is-light') === light) return;
+    header.classList.toggle('is-light', light);
+    window.dispatchEvent(new Event('task-header-change'));
+  }
+  syncHeader();
+  window.addEventListener('scroll', syncHeader, { passive: true });
+  window.addEventListener('pageshow', syncHeader);
+  new ResizeObserver(syncHeader).observe(promo);
+
   const cards = [...document.querySelectorAll('.task-card')];
   const title = card => card.querySelector('h2').innerText.replace(/\s+/g, ' ');
   const art = card => card.querySelector('img:not(.task-period img)');

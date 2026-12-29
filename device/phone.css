@@ -111,7 +111,7 @@ iframe {
 }
 .full-bleed iframe { top: 0; height: 818px; }
 .device-screen[data-page="tasks"] iframe { height: 852px; bottom: 0; }
-.full-bleed:not(.light-content) .status-bar {
+.full-bleed:not(.light-content):not([data-page="tasks"]) .status-bar {
   background: rgba(255,255,255,.93);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
@@ -135,4 +135,9 @@ iframe {
 }
 .device-screen:is([data-page="home"], [data-page^="cashback"]) .status-bar {
   background: #f2f3f5;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-page="tasks"] .status-bar { transition: color .2s ease; }
+  [data-page="tasks"] .status-indicator-svg { transition: filter .2s ease; }
 }
