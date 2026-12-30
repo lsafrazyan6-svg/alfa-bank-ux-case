@@ -20,3 +20,20 @@ const shoppingState = (() => {
     },
   };
 })();
+
+function bindShoppingCard(link) {
+  const start = link.querySelector('.shopping-start') || link.firstChild;
+  const meter = document.createElement('span');
+  meter.className = 'shopping-meter';
+  meter.innerHTML = `<progress aria-label="Сумма покупок" value="${shoppingState.amount}" max="${shoppingState.goal}"></progress>
+    <span class="shopping-amounts"<b>0&nbsp;₽</b><span>${shoppingState.currentLabel}</span><b>${shoppingState.targetLabel}</b></span>`;
+  function sync() {
+    const active = shoppingState.started;
+    link.classList.toggle('in-progress', active);
+    link.setAttribute('aria-label', active ? 'Задание на покупки, ' + shoppingState.summary : 'Начать задание на покупки на 20 000 рублей');
+    if (active) start.replaceWith(meter);
+    else meter.replaceWith(start);
+  }
+  sync();
+  window.addEventListener('pageshow', sync);
+}

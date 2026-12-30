@@ -1,6 +1,11 @@
 (() => {
   const back = document.querySelector('.back');
-  if (document.referrer.split('?')[0] === back.href && history.length > 1) {
+  const source = document.referrer && new URL(document.referrer);
+  if (source && source.pathname === new URL('benefits.html', location.href).pathname && source.origin === location.origin) {
+    back.href = 'benefits.html';
+    back.setAttribute('aria-label', 'Назад к выгоде');
+  }
+  if (source && source.origin + source.pathname === back.href && history.length > 1) {
     back.addEventListener('click', event => {
       event.preventDefault();
       history.back();

@@ -19,14 +19,7 @@
   const action = card => card.querySelector('.task-action, .tasks-promo-action');
 
   const shopping = document.querySelector('[data-key="shopping"]');
-  const condition = shopping.querySelector('.task-condition');
-  const initialCondition = condition.textContent;
-  function syncShopping() {
-    const started = shoppingState.started;
-    condition.textContent = started ? shoppingState.summary : initialCondition;
-  }
-  syncShopping();
-  window.addEventListener('pageshow', syncShopping);
+  bindShoppingCard(action(shopping));
 
   const sheet = document.querySelector('.task-sheet');
   const submit = sheet.querySelector('.sheet-submit');
