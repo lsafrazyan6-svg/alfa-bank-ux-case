@@ -141,3 +141,4 @@ iframe {
   [data-page="tasks"] .status-bar { transition: color .2s ease; }
   [data-page="tasks"] .status-indicator-svg { transition: filter .2s ease; }
 }
+.device-screen[data-page="benefits"] iframe { top: 0; height: 818px; }

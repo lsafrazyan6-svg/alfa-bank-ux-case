@@ -50,6 +50,12 @@
   for (const card of tasks) {
     if (!action(card).href) action(card).addEventListener('click', () => showDetails(card));
   }
+  const detail = new URLSearchParams(location.search).get('task');
+  if (['poison', 'food'].includes(detail) && !document.documentElement.classList.contains('iphone-preview')) {
+    const card = cards.find(item => item.dataset.key === detail);
+    card.scrollIntoView({ block: 'center' });
+    showDetails(card);
+  }
   const search = document.querySelector('.task-search');
   const input = search.querySelector('input');
   const results = search.querySelector('.search-results');

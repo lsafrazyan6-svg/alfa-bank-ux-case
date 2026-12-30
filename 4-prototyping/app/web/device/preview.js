@@ -15,7 +15,7 @@
       window.addEventListener('pagereveal', event => {
         // The iframe switches between a full-bleed header and a separate status bar.
         // Native snapshots cannot cross that viewport-height change.
-        const layout = url => new URL(url).pathname.match(/\/(tasks|task-wheel)\.html$/)?.[1];
+        const layout = url => new URL(url).pathname.match(/\/(tasks|task-wheel|benefits)\.html$/)?.[1];
         const changingHeight = embedded && document.referrer && layout(document.referrer) !== layout(location.href);
         if (changingHeight && event.viewTransition) {
           // Skipping intentionally rejects the snapshot readiness promise.
@@ -44,9 +44,9 @@
     host.id = 'phone-stage';
     const stage = host.attachShadow({mode: 'open'});
     stage.innerHTML = `
-      <link rel="stylesheet" href="device/phone.css?v=scroll5">
+      <link rel="stylesheet" href="device/phone.css?v=benefits2">
       <div class="phone-device">
-        <img class="phone-bezel" src="device/Bezel.png" alt="" draggable="false">
+        <img class="phone-bezel" src="device/Bezel.webp" alt="" draggable="false">
         <div class="device-screen" data-device="iphone">
           <iframe name="alfa-iphone" title="Прототип Альфа-Банка"></iframe>
           <div class="status-bar" aria-label="Device status bar">

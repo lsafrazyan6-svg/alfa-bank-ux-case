@@ -92,9 +92,16 @@ for name,arc in archives.items():
     meta=soup.new_tag('meta');meta['http-equiv']='Content-Security-Policy';meta['content']="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'none'; frame-src 'self'; base-uri 'none'; form-action 'none'";soup.head.insert(0,meta)
     charset=soup.new_tag('meta',charset='utf-8');soup.head.insert(0,charset)
     css=soup.new_tag('link',rel='stylesheet',href='prototype.css');soup.head.append(css)
-    script=soup.new_tag('script',src='prototype.js?v=2',defer=True);soup.head.append(script)
-    soup.head.append(soup.new_tag('link',rel='stylesheet',href='device/runtime.css?v=scroll4'))
-    soup.head.append(soup.new_tag('script',src='device/preview.js?v=scroll5'))
+    for img in soup.select('img[src$=".png"]'):
+        webp=Path(img['src']).with_suffix('.webp')
+        if (OUT/webp).is_file():img['src']=str(webp)
+    if name=='benefits':
+        first=soup.select_one('[data-test-id="gamification-quest-card"] img')
+        if first:first['src']='rewards/wheel.webp'
+        soup.head.append(soup.new_tag('script',src='rewards/shopping-state.js?v=368481',defer=True))
+    script=soup.new_tag('script',src='prototype.js?v=benefits3',defer=True);soup.head.append(script)
+    soup.head.append(soup.new_tag('link',rel='stylesheet',href='device/runtime.css?v=benefits3'))
+    soup.head.append(soup.new_tag('script',src='device/preview.js?v=benefits3'))
     soup.body['data-screen']=name
     (OUT/(('index' if name=='home' else name)+'.html')).write_text(str(soup))
 screens = []
