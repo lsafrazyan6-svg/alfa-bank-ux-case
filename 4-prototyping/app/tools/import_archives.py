@@ -98,10 +98,11 @@ for name,arc in archives.items():
     if name=='benefits':
         first=soup.select_one('[data-test-id="gamification-quest-card"] img')
         if first:first['src']='rewards/wheel.webp'
-        soup.head.append(soup.new_tag('script',src='rewards/shopping-state.js?v=368481',defer=True))
-    script=soup.new_tag('script',src='prototype.js?v=benefits3',defer=True);soup.head.append(script)
+        soup.head.append(soup.new_tag('link',rel='stylesheet',href='rewards/shopping-card.css?v=wheel4'))
+        soup.head.append(soup.new_tag('script',src='rewards/shopping-state.js?v=wheel4',defer=True))
+    script=soup.new_tag('script',src='prototype.js?v=wheel4',defer=True);soup.head.append(script)
     soup.head.append(soup.new_tag('link',rel='stylesheet',href='device/runtime.css?v=benefits3'))
-    soup.head.append(soup.new_tag('script',src='device/preview.js?v=benefits3'))
+    soup.head.append(soup.new_tag('script',src='device/preview.js?v=frame4'))
     soup.body['data-screen']=name
     (OUT/(('index' if name=='home' else name)+'.html')).write_text(str(soup))
 screens = []

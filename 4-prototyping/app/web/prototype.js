@@ -20,7 +20,6 @@ if (screen === 'benefits') {
   food.classList.remove('swiper-slide-next');
   track.insertBefore(poison, food);
   const cards = [
-    [wheel, 'task-wheel.html', 'До 3 000 ₽', 'в специальном барабане', 'За покупки на 20 000 ₽'],
     [poison, 'tasks.html?task=poison', '3%', 'кэшбэка на украшения Poison Drop', 'За оплату 3 поездок на такси от 700 ₽'],
     [food, 'tasks.html?task=food', '3%', 'кэшбэка на фастфуд', 'За оплату 3 поездок на такси от 700 ₽ каждая'],
     [transport, 'task-categories.html', '3%', 'кэшбэка на транспорт', 'За покупки в 5 категориях от 300 ₽'],
@@ -42,16 +41,14 @@ if (screen === 'benefits') {
     card.addEventListener('click', () => { location.href = destination; });
     card.addEventListener('keydown', event => { if (event.key === 'Enter') card.click(); });
   }
-  function syncProgress() {
-    const amount = shoppingState.started ? shoppingState.amount : 0;
-    const progress = wheel.querySelector('[role="progressbar"]');
-    progress.setAttribute('aria-valuenow', String(amount));
-    progress.setAttribute('aria-valuemax', String(shoppingState.goal));
-    progress.firstElementChild.style.transform = 'translateX(' + (100 * amount / shoppingState.goal - 100) + '%)';
-    wheel.querySelector('.hk98H').textContent = amount ? shoppingState.currentLabel : '0 ₽';
-  }
-  syncProgress();
-  window.addEventListener('pageshow', syncProgress);
+  wheel.style.width = 'min(378.666667px, 100%)';
+  wheel.innerHTML = `<a class="shopping-teaser" data-route="task-wheel" data-test-id="gamification-quest-card" href="task-wheel.html">
+    <img src="rewards/wheel.webp" alt="">
+    <strong>До 3&nbsp;000&nbsp;₽ в&nbsp;специальном барабане</strong>
+    <small>Оплатите картой покупки на&nbsp;20&nbsp;000&nbsp;₽</small>
+    <span class="shopping-start">Начать задание</span>
+  </a>`;
+  bindShoppingCard(wheel.querySelector('a'));
 }
 for (const el of document.querySelectorAll('[data-test-id="backward-button-layout-root"],button[title="Назад"]')) el.dataset.back = 'true';
 let selected = screen === 'cashback-selected';

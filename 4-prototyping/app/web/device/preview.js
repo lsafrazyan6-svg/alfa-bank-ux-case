@@ -11,18 +11,17 @@
         target.animate([{ opacity: 0.45 }, { opacity: 1 }], { duration: 210, easing: 'ease-out' });
       }
     };
+    if (embedded && window.name === 'alfa-iphone') {
+      // The status bar changes the iframe height between pages, so use the fade below.
+      const style = document.createElement('link');
+      style.rel = 'stylesheet';
+      style.href = 'device/embedded.css?v=1';
+      style.setAttribute('blocking', 'render');
+      document.head.append(style);
+    }
     if ('onpagereveal' in window) {
       window.addEventListener('pagereveal', event => {
-        // The iframe switches between a full-bleed header and a separate status bar.
-        // Native snapshots cannot cross that viewport-height change.
-        const layout = url => new URL(url).pathname.match(/\/(tasks|task-wheel|benefits)\.html$/)?.[1];
-        const changingHeight = embedded && document.referrer && layout(document.referrer) !== layout(location.href);
-        if (changingHeight && event.viewTransition) {
-          // Skipping intentionally rejects the snapshot readiness promise.
-          event.viewTransition.ready.catch(() => {});
-          event.viewTransition.skipTransition();
-        }
-        if (!event.viewTransition || changingHeight) enter();
+        if (!event.viewTransition) enter();
       });
     } else {
       document.addEventListener('DOMContentLoaded', enter, { once: true });
