@@ -42,12 +42,12 @@ if (screen === 'benefits') {
     card.addEventListener('keydown', event => { if (event.key === 'Enter') card.click(); });
   }
   wheel.style.width = 'min(378.666667px, 100%)';
-  wheel.innerHTML = `<a class="shopping-teaser" data-route="task-wheel" data-test-id="gamification-quest-card" href="task-wheel.html">
+  wheel.innerHTML = `<article class="shopping-teaser" data-test-id="gamification-quest-card">
     <img src="rewards/wheel.webp" alt="">
-    <strong>До 3&nbsp;000&nbsp;₽ в&nbsp;специальном барабане</strong>
+    <a data-route="task-wheel" href="task-wheel.html">До 3&nbsp;000&nbsp;₽ в&nbsp;специальном барабане</a>
     <small>Оплатите картой покупки на&nbsp;20&nbsp;000&nbsp;₽</small>
-    <span class="shopping-start">Начать задание</span>
-  </a>`;
+    <div class="shopping-slot" aria-live="polite"><button type="button" class="shopping-start">Начать задание</button></div>
+  </article>`;
   bindShoppingCard(wheel.querySelector('a'));
 }
 for (const el of document.querySelectorAll('[data-test-id="backward-button-layout-root"],button[title="Назад"]')) el.dataset.back = 'true';
