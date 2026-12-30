@@ -101,10 +101,8 @@
 }
 .tasks-screen .task-card .shopping-start::after { content:none; }
 
-/* Allow the wheel to extend above the card within the archived swiper. */
-[data-test-id="gamification-carousel"] .swiper.wp1yD.wp1yD { padding-top:32px; }
 .shopping-teaser {
-  margin-inline:4px;
+  margin:32px 4px 0;
   box-sizing:border-box;
   font:400 16px/24px var(--h-font-family-alfasans);
 }
