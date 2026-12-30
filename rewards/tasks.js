@@ -16,39 +16,47 @@
   const cards = [...document.querySelectorAll('.task-card')];
   const title = card => card.querySelector('h2').innerText.replace(/\s+/g, ' ');
   const art = card => card.querySelector('img:not(.task-period img)');
-  const action = card => card.querySelector('.task-action, .tasks-promo-action');
+  const action = card => card.querySelector('.task-action');
 
   const shopping = document.querySelector('[data-key="shopping"]');
   mountShoppingCard(shopping);
 
-  const sheet = document.querySelector('.task-sheet');
-  const submit = sheet.querySelector('.sheet-submit');
-  const poison = document.querySelector('[data-key="poison"]');
-  function showDetails(card) {
-    const canStart = card === poison && !sessionStorage.getItem('poison-started');
-    sheet.querySelector('.sheet-art').src = art(card).src;
-    sheet.querySelector('h2').textContent = title(card);
-    sheet.querySelector('.task-period').textContent = card.querySelector('.task-period').textContent.trim();
-    sheet.querySelector('.task-condition').textContent = card.querySelector('.task-condition')?.textContent || '';
-    submit.textContent = canStart ? 'Начать задание' : 'К заданиям';
-    submit.onclick = () => {
-      if (canStart) {
-        sessionStorage.setItem('poison-started', '1');
-      }
-      sheet.close();
-    };
-    sheet.showModal();
-  }
   const tasks = [train, ...cards];
-  for (const card of tasks) {
-    if (!action(card).href) action(card).addEventListener('click', () => showDetails(card));
+  for (const card of cards.filter(item => item.dataset.goal)) {
+    const { key, goal, unit } = card.dataset;
+    const storageKey = key + '-started';
+    const start = card.querySelector('.shopping-start');
+    const meter = document.createElement('div');
+    meter.className = 'task-meter';
+    meter.tabIndex = -1;
+    const segments = document.createElement('div');
+    segments.className = 'task-segments';
+    segments.setAttribute('aria-hidden', 'true');
+    for (let index = 0; index < Number(goal); index++) {
+      segments.append(document.createElement('span'));
+    }
+    meter.append(segments, '0 из ' + goal + ' ' + unit);
+    function sync() {
+      if (sessionStorage.getItem(storageKey) === '1') start.replaceWith(meter);
+      else meter.replaceWith(start);
+    }
+    start.addEventListener('click', () => {
+      sessionStorage.setItem(storageKey, '1');
+      sync();
+      meter.classList.add('show-task-progress');
+      (action(card) || meter).focus({ preventScroll: true });
+    });
+    sync();
+    window.addEventListener('pageshow', sync);
+  }
+  function openTask(card) {
+    const link = action(card);
+    if (link) link.click();
+    else card.scrollIntoView({ block: 'center' });
   }
   const detail = new URLSearchParams(location.search).get('task');
-  if (['poison', 'food'].includes(detail) && !document.documentElement.classList.contains('iphone-preview')) {
-    const card = cards.find(item => item.dataset.key === detail);
-    card.scrollIntoView({ block: 'center' });
-    showDetails(card);
-  }
+  const target = cards.find(item => item.dataset.key === detail);
+  if (target && !document.documentElement.classList.contains('iphone-preview')) openTask(target);
   const search = document.querySelector('.task-search');
   const input = search.querySelector('input');
   const results = search.querySelector('.search-results');
@@ -62,8 +70,7 @@
       result.append(art(card).cloneNode(), title(card));
       result.onclick = () => {
         search.close();
-        if (action(card).href) action(card).click();
-        else showDetails(card);
+        openTask(card);
       };
       results.append(result);
     }

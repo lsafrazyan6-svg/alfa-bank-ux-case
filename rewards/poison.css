@@ -1,0 +1,28 @@
+.wheel-screen .wheel-hero {
+  padding: calc(var(--h-size-m-height) + 20px) 20px 32px;
+  isolation: isolate;
+  background: linear-gradient(#c498e8, #fae1f4 84%);
+}
+.wheel-screen .wheel-hero::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -48px;
+  height: 48px;
+  background: #fae1f4;
+  z-index: -1;
+}
+.ring {
+  width: min(48cqw, 184px);
+  display: block;
+  margin: 0 auto 12px;
+}
+.wheel-hero h2 {
+  text-wrap: balance;
+  line-height: 1.2;
+  font-size: clamp(23px, 7cqw, 30px);
+}
+.wheel-content h2 { margin-top: 0; }
+.wheel-content ol { margin-bottom: 0; }
+.wheel-content li:not(:last-child) { padding-bottom: 16px; }
+.wheel-screen .wheel-content { padding-bottom: 24px; }
+.wheel-progress .task-segments { margin-bottom: 12px; }

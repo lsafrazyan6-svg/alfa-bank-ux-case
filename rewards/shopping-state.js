@@ -35,6 +35,8 @@ function mountShoppingCard(card) {
   start.addEventListener('click', () => {
     shoppingState.setMode('active');
     sync();
+    revealShoppingProgress(meter);
+    link.focus({ preventScroll: true });
   });
   const meter = document.createElement('span');
   meter.className = 'shopping-meter';
@@ -48,4 +50,22 @@ function mountShoppingCard(card) {
   }
   sync();
   window.addEventListener('pageshow', sync);
+}
+
+// Fade the labels in while the determinate bar fills to the saved amount.
+function revealShoppingProgress(container) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const bar = container.querySelector('progress');
+  const target = shoppingState.amount;
+  const duration = 560;
+  bar.value = 0;
+  container.animate([{ opacity: 0, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }],
+    { duration: 360, easing: 'ease-out' });
+  const started = performance.now();
+  function fill(now) {
+    const t = Math.min(1, Math.max(0, (now - started) / duration));
+    bar.value = target * (1 - (1 - t) ** 3);
+    if (t < 1) requestAnimationFrame(fill);
+  }
+  requestAnimationFrame(fill);
 }

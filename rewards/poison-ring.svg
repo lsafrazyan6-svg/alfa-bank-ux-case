@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320">
+  <defs>
+    <linearGradient id="metal" x2="1" y2=".42">
+      <stop stop-color="#78788f"/><stop offset=".07" stop-color="#fff"/><stop offset=".18" stop-color="#c2c0dd"/><stop offset=".27" stop-color="#6e657b"/><stop offset=".37" stop-color="#ece5ff"/><stop offset=".6" stop-color="#fff"/><stop offset=".76" stop-color="#a29bbe"/><stop offset=".84" stop-color="#514c72"/><stop offset=".94" stop-color="#fff"/><stop offset="1" stop-color="#bfb9d4"/>
+    </linearGradient>
+    <linearGradient id="inner" x2=".2" y2="1">
+      <stop stop-color="#756582"/><stop offset=".2" stop-color="#ebabe1"/><stop offset=".42" stop-color="#fff"/><stop offset=".68" stop-color="#a59ab7"/><stop offset="1" stop-color="#544760"/>
+    </linearGradient>
+    <linearGradient id="stone" x2=".7" y2="1">
+      <stop stop-color="#fff1fa"/><stop offset=".25" stop-color="#ff6297"/><stop offset=".6" stop-color="#f50557"/><stop offset="1" stop-color="#880220"/>
+    </linearGradient>
+    <radialGradient id="shadow"><stop stop-color="#653865" stop-opacity=".4"/><stop offset="1" stop-color="#ac72a5" stop-opacity="0"/></radialGradient>
+  </defs>
+  <ellipse cx="148" cy="283" rx="115" ry="16" fill="url(#shadow)"/>
+  <g transform="rotate(27 160 161)">
+    <ellipse cx="160" cy="181" rx="85" ry="107" fill="none" stroke="url(#inner)" stroke-width="34"/>
+    <ellipse cx="147" cy="181" rx="86" ry="107" fill="none" stroke="url(#metal)" stroke-width="24"/>
+    <ellipse cx="147" cy="181" rx="96" ry="117" fill="none" stroke="#fff" stroke-width="2"/>
+    <path fill="url(#metal)" d="M70 64L124 128Q154 142 194 127L248 64Z"/>
+    <path fill="url(#stone)" stroke="#ffd3ee" stroke-width="3" d="M70 64L106 24H214L248 64L159 132Z"/>
+    <path fill="#ffadcf" d="M70 64L106 24L126 63Z"/>
+    <path fill="#fff1fc" d="M106 24L126 63L159 24Z"/>
+    <path fill="#ff286c" d="M159 24L126 63L193 63Z"/>
+    <path fill="#ff8ab6" d="M159 24L193 63L214 24Z"/>
+    <path fill="#b30039" d="M193 63L214 24L248 64Z"/>
+    <path fill="#9c0235" d="M126 63L159 132L193 63Z"/>
+    <path fill="#fc1267" d="M193 63L159 132L248 64Z"/>
+    <path fill="#fff" d="M88 16Q93 48 121 48Q93 51 88 82Q85 51 54 48Q85 46 88 16Z"/>
+  </g>
+</svg>
