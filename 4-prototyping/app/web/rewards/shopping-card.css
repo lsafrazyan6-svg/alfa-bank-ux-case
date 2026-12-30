@@ -30,44 +30,47 @@
   background:white;
   border-radius:999px;
 }
-.task-card a.task-action.in-progress {
+.shopping-amounts b { font-weight:inherit; }
+.shopping-meter { pointer-events:none; }
+.shopping-slot { height:44px; display:flex; align-items:center; }
+.task-card .shopping-slot { margin-top:12px; height:48px; }
+.task-card h2 .task-action, .shopping-teaser a {
   display:block;
-  margin-top:24px;
-  background:none;
+  margin:0;
+  font:inherit;
+  letter-spacing:inherit;
   color:inherit;
-  padding:0;
-  width:100%;
-  height:auto;
+  text-decoration:none;
 }
+.tasks-screen .task-card .shopping-start, .shopping-teaser .shopping-start {
+  position:relative;
+  border-radius:16px;
+  cursor:pointer;
+}
+.tasks-screen .task-card .shopping-start::after { content:none; }
 .shopping-teaser {
+  --wheel-size:clamp(88px, calc(40vw - 40px), 116px);
   display:flex;
   position:relative;
   flex-direction:column;
   box-sizing:border-box;
-  justify-content:space-between;
-  height:176px;
-  padding:16px;
+  --inset:clamp(20px, calc(15vw - 28px), 32px);
+  padding:var(--inset);
   background:var(--h-color-light-bg-secondary);
   color:var(--h-color-light-text-primary);
-  text-decoration:none;
   border-radius:24px;
   font:500 16px/20px var(--h-font-family-alfasans);
 }
-.shopping-teaser img { position:absolute; top:0; right:8px; width:72px; }
-.shopping-teaser strong { font:inherit; padding-right:clamp(72px,23vw,96px); }
-.shopping-teaser small { display:block; font:400 14px/18px var(--h-font-family-alfasans); color:var(--h-color-light-text-secondary); }
-.shopping-start {
+.shopping-teaser img { position:absolute; top:8px; right:12px; width:var(--wheel-size); }
+.shopping-teaser a, .shopping-teaser small { padding-right:calc(var(--wheel-size) + 24px - var(--inset)); }
+.shopping-teaser a::after { content:""; position:absolute; inset:0; border-radius:24px; }
+.shopping-teaser small { margin-top:8px; font:400 14px/18px var(--h-font-family-alfasans); color:var(--h-color-light-text-secondary); }
+.shopping-teaser .shopping-slot { margin-top:16px; }
+.shopping-teaser .shopping-start {
   background:var(--h-color-light-text-primary);
   color:white;
   border-radius:12px;
   padding:10px 16px;
-  align-self:flex-start;
-  font-size:14px;
-}
-.shopping-amounts b { font-weight:inherit; }
-.shopping-teaser.in-progress small,
-.task-card:has(.in-progress) .task-condition { display:none; }
-.shopping-teaser.in-progress img { width:clamp(72px,23vw,96px); }
-@media (max-width:359px) {
-  .shopping-teaser { padding-block:12px; }
+  border:0;
+  font:500 14px/20px var(--h-font-family-alfasans);
 }
