@@ -136,14 +136,12 @@ html:has(.tasks-header) { scroll-padding-top: calc(72px + env(safe-area-inset-to
 }
 [data-rewards-preview] h2 svg { margin: 0; }
 .tasks-screen .rewards-row {
-  --item-gap: 0px;
-  --columns: 3;
-  width: min(276px, calc(100% - 32px));
-  margin-inline: auto;
+  --item-gap: max(0px, calc((100% - 3 * 92px) / 2));
+  margin-inline: 16px;
   scroll-snap-type: x mandatory;
 }
 .tasks-screen .rewards-row li {
-  flex-basis: calc(100% / var(--columns));
+  flex-basis: min(92px, calc(100% / 3));
   scroll-snap-align: start;
 }
 .tasks-screen .rewards-row.is-dragging { scroll-snap-type: none; }
