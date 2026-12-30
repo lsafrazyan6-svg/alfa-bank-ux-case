@@ -21,8 +21,17 @@ const shoppingState = (() => {
   };
 })();
 
-function bindShoppingCard(link) {
-  const start = link.closest('article').querySelector('.shopping-start');
+function mountShoppingCard(card) {
+  card.innerHTML = `
+          <p class="task-period"><img src="rewards/icons/calendar.svg" alt="">до 30 ноября</p>
+          <img class="task-art" src="rewards/wheel.webp" alt="">
+          <h2 class="Eoj27"><a class="task-action" href="task-wheel.html">До 3&nbsp;000&nbsp;₽ в&nbsp;специальном барабане</a></h2>
+          <p class="task-condition LMSfO">Оплатите картой покупки на&nbsp;20&nbsp;000&nbsp;₽</p>
+          <div class="shopping-slot" aria-live="polite"><button type="button" class="uQ7q9 EuL0w RsffR Us4lw shopping-start">Начать задание</button></div>
+  `;
+  const link = card.querySelector('.task-action');
+  link.dataset.route = 'task-wheel';
+  const start = card.querySelector('.shopping-start');
   start.addEventListener('click', () => {
     shoppingState.setMode('active');
     sync();

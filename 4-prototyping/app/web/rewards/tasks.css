@@ -81,48 +81,6 @@ html:has(.tasks-header) { scroll-padding-top: calc(72px + env(safe-area-inset-to
   gap: var(--h-gap-48);
   padding: 27px var(--h-gap-20) var(--h-gap-32);
 }
-.task-card {
-  --inset: clamp(20px, calc(15cqw - 28px), 32px);
-  --art-size: clamp(106px, calc(50cqw - 56px), 145px);
-  position: relative;
-  padding: var(--inset);
-  border-radius: var(--h-gap-48);
-  background: var(--h-color-light-bg-secondary);
-  color: var(--h-color-light-text-primary);
-}
-.task-art {
-  position: absolute;
-  inset: -21px 4.5% auto auto;
-  width: var(--art-size);
-  height: var(--art-size);
-  pointer-events: none;
-}
-.task-card h2 {
-  margin-top: calc(var(--art-size) - var(--inset) - 21px - 24px + var(--h-gap-16));
-  font-size: clamp(20px, 6cqw, 24px);
-  letter-spacing: -.035em;
-  line-height: 1.33;
-}
-.task-condition {
-  margin-top: var(--h-gap-8);
-  letter-spacing: -.24px;
-  color: var(--h-color-light-text-secondary);
-}
-.task-card .task-action {
-  margin-top: var(--h-gap-12);
-
-  border-radius: var(--h-border-radius-16);
-}
-.task-card a::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: var(--h-gap-48);
-}
-.task-card a { position: static; }
-.task-card a:focus-visible { outline: 2px solid var(--h-focus-color); }
-.task-card:has(a:active) { background: var(--h-color-light-bg-tertiary); }
-
 /* Плашка наград и шеврон из раздела «Выгода». */
 [data-rewards-preview] {
   margin: var(--h-gap-16) var(--h-gap-16) var(--h-gap-20);
@@ -238,13 +196,3 @@ body:has(dialog[open]) { overflow: hidden; }
   border-bottom: 1px solid var(--h-color-light-bg-tertiary);
 }
 .search-results img { width: 48px; height: 48px; object-fit: contain; }
-
-/* Часть иллюстрации барабана выступает над областью карточки. */
-.task-card[data-key="shopping"] a::before {
-  content: "";
-  position: absolute;
-  inset: -21px 4.5% auto auto;
-  width: var(--art-size);
-  height: var(--art-size);
-  border-radius: var(--h-border-radius-circle);
-}
