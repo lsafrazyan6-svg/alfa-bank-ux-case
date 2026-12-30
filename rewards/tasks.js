@@ -19,7 +19,7 @@
   const action = card => card.querySelector('.task-action, .tasks-promo-action');
 
   const shopping = document.querySelector('[data-key="shopping"]');
-  bindShoppingCard(action(shopping));
+  mountShoppingCard(shopping);
 
   const sheet = document.querySelector('.task-sheet');
   const submit = sheet.querySelector('.sheet-submit');

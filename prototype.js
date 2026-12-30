@@ -42,13 +42,8 @@ if (screen === 'benefits') {
     card.addEventListener('keydown', event => { if (event.key === 'Enter') card.click(); });
   }
   wheel.style.width = 'min(378.666667px, 100%)';
-  wheel.innerHTML = `<article class="shopping-teaser" data-test-id="gamification-quest-card">
-    <img src="rewards/wheel.webp" alt="">
-    <a data-route="task-wheel" href="task-wheel.html">До 3&nbsp;000&nbsp;₽ в&nbsp;специальном барабане</a>
-    <small>Оплатите картой покупки на&nbsp;20&nbsp;000&nbsp;₽</small>
-    <div class="shopping-slot" aria-live="polite"><button type="button" class="shopping-start">Начать задание</button></div>
-  </article>`;
-  bindShoppingCard(wheel.querySelector('a'));
+  wheel.innerHTML = '<article class="task-card shopping-teaser" data-key="shopping" data-test-id="gamification-quest-card"></article>';
+  mountShoppingCard(wheel.firstElementChild);
 }
 for (const el of document.querySelectorAll('[data-test-id="backward-button-layout-root"],button[title="Назад"]')) el.dataset.back = 'true';
 let selected = screen === 'cashback-selected';
