@@ -126,19 +126,19 @@ html:has(.tasks-header) { scroll-padding-top: calc(72px + env(safe-area-inset-to
 /* Плашка наград и шеврон из раздела «Выгода». */
 [data-rewards-preview] {
   margin: var(--h-gap-16) var(--h-gap-16) var(--h-gap-20);
-  padding: 0 0 var(--h-gap-16);
+  padding: 8px 0 24px;
   border-radius: var(--h-border-radius-24);
   background: var(--h-color-light-bg-secondary);
 }
 [data-rewards-preview] h2 a {
   justify-content: space-between;
-  padding: var(--h-gap-4) var(--h-gap-12) 0 var(--h-gap-16);
+  padding: 0 20px 0 24px;
 }
 [data-rewards-preview] h2 svg { margin: 0; }
 .tasks-screen .rewards-row {
   --item-gap: 0px;
-  --columns: 4;
-  margin-inline: auto;
+  --columns: 3;
+  margin-inline: 16px;
   scroll-snap-type: x mandatory;
 }
 .tasks-screen .rewards-row li {
@@ -147,10 +147,7 @@ html:has(.tasks-header) { scroll-padding-top: calc(72px + env(safe-area-inset-to
 }
 .tasks-screen .rewards-row.is-dragging { scroll-snap-type: none; }
 .rewards-row img { mix-blend-mode: multiply; width: calc(100% - 32px); height: auto; aspect-ratio: 1; }
-.rewards-row a span { text-wrap: balance; }
-@container (max-width: 369px) {
-  .tasks-screen .rewards-row { --columns: 3; }
-}
+.rewards-row a span { padding-inline: 8px; text-wrap: balance; }
 .rewards-hint { margin-top: 0; }
 .rewards-hint img { mix-blend-mode: multiply; }
 .tasks-screen :is(button,a,input):focus-visible {
