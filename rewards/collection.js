@@ -21,7 +21,7 @@
     for (const [icon, title, month] of awards) {
       const item = document.createElement('li');
       const image = document.createElement('img');
-      image.src = 'rewards/achievements/' + icon + '.png';
+      image.src = 'rewards/achievements/' + icon + '.webp';
       image.alt = '';
       image.draggable = false;
       const label = document.createElement('span');
@@ -79,7 +79,7 @@
       preview.insertAdjacentHTML('beforeend', `
         <a class="rewards-hint" href="rewards.html${query}">
           <span>Выполняйте задания, и ваши награды появятся здесь</span>
-          <img src="rewards/trophy.png" width="72" height="72" alt="">
+          <img src="rewards/trophy.webp" width="72" height="72" alt="">
         </a>`);
     } else {
       const row = document.createElement('ul');

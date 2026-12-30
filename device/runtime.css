@@ -39,3 +39,21 @@ html.iphone-preview { view-transition-name: none; }
 @media (prefers-reduced-motion: reduce) {
   @view-transition { navigation: none; }
 }
+
+/* The archived header background (.rlJkQ) already uses 85% white with
+   a 32px blur. Extend the original element into the mock iOS safe area. */
+.iphone-content body[data-screen="benefits"] #header {
+  height: 118px;
+  padding-top: 54px;
+}
+.iphone-content body[data-screen="benefits"] .pEdnZ { padding-top: 118px; }
+.iphone-content body[data-screen="benefits"] .R0SUO.Osj0W { top: 118px; }
+
+@media (max-width: 359px) {
+  [data-test-id="gamification-quest-card"] .KBart {
+    grid-template-columns: 1fr 96px;
+  }
+  [data-test-id="gamification-quest-card"] .R4RcK {
+    width: 84px;
+  }
+}
