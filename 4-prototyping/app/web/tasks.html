@@ -8,10 +8,12 @@
   <link rel="stylesheet" href="assets/fe80d83bae016799c0d5.css">
   <link rel="stylesheet" href="rewards/screen.css">
   <link rel="stylesheet" href="rewards/collection.css?v=states3">
-  <link rel="stylesheet" href="rewards/tasks.css?v=awards10">
+  <link rel="stylesheet" href="rewards/tasks.css?v=segments1">
+  <link rel="stylesheet" href="rewards/segments.css">
+  <link rel="stylesheet" href="rewards/transport-art.css">
   <script defer src="rewards/collection.js?v=benefits1"></script>
-  <script defer src="rewards/shopping-state.js?v=wheel6"></script>
-  <script defer src="rewards/tasks.js?v=wheel6"></script>
+  <script defer src="rewards/shopping-state.js?v=wheel8"></script>
+  <script defer src="rewards/tasks.js?v=segments1"></script>
 <link rel="stylesheet" href="device/runtime.css?v=benefits3"><script src="device/preview.js?v=frame4"></script><link rel="stylesheet" href="rewards/shopping-card.css?v=wheel7"></head>
 <body data-screen="tasks">
   <header class="topbar tasks-header">
@@ -33,9 +35,6 @@
             С 1 по 30 ноября включительно
           </p>
           <h2 class="qzp9Q">Кэшбэк 10%<br>на поезда за покупки</h2>
-          <button type="button" class="tasks-promo-action AR7aD" aria-haspopup="dialog">
-            К заданию <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 12l-5.5 5.5L10 19l7-7-7-7-1.5 1.5L14 12z"/></svg>
-          </button>
         </article>
         <div class="promo-dots" aria-hidden="true">
           <span></span><span></span><span></span><span class="current"></span><span></span>
@@ -48,48 +47,45 @@
         <article class="task-card" data-key="shopping">
         </article>
 
-        <article class="task-card" data-key="poison">
+        <article class="task-card" data-key="poison" data-goal="3" data-unit="поездок">
           <p class="task-period"><img src="rewards/icons/calendar.svg" alt="">до 30 ноября</p>
-          <img class="task-art" src="assets/6874e03872b8816ee5f9.webp" alt="">
-          <h2 class="Eoj27">3% кэшбэка на&nbsp;украшения Poison&nbsp;Drop</h2>
-          <p class="task-condition LMSfO">За оплату 3&nbsp;поездок <br>на&nbsp;такси от&nbsp;700&nbsp;₽</p>
-          <button type="button" class="uQ7q9 EuL0w RsffR Us4lw task-action" aria-haspopup="dialog">Начать задание</button>
+          <img class="task-art" src="rewards/poison-ring.svg" alt="">
+          <h2 class="Eoj27"><a class="task-action" href="poison.html">3% кэшбэка на&nbsp;украшения Poison&nbsp;Drop</a></h2>
+          <p class="task-condition LMSfO">Оплатите 3&nbsp;поездки на&nbsp;такси от&nbsp;700&nbsp;₽ каждая</p>
+          <div class="shopping-slot" aria-live="polite"><button type="button" class="uQ7q9 EuL0w RsffR Us4lw shopping-start">Начать задание</button></div>
         </article>
 
-        <article class="task-card" data-key="food">
+        <article class="task-card" data-key="clothing" data-goal="8" data-unit="категорий">
           <p class="task-period"><img src="rewards/icons/calendar.svg" alt="">до 30 ноября</p>
-          <img class="task-art" src="assets/3356b7cb813d1b7854bf.webp" alt="">
-          <h2 class="Eoj27">3% кэшбэка на&nbsp;фастфуд</h2>
-          <p class="task-condition LMSfO">Оплатите 3&nbsp;поездки на&nbsp;такси <br>от&nbsp;700&nbsp;₽ каждая</p>
-          <button type="button" class="uQ7q9 EuL0w RsffR Us4lw task-action" aria-haspopup="dialog">Начать задание</button>
+          <img class="task-art" src="assets/d003808a59b4d4e878da.png" alt="">
+          <h2 class="Eoj27">10% кэшбэка на&nbsp;одежду и&nbsp;обувь</h2>
+          <p class="task-condition LMSfO">Совершите покупки от&nbsp;100&nbsp;₽ в&nbsp;8&nbsp;разных категориях</p>
+          <div class="shopping-slot" aria-live="polite"><button type="button" class="uQ7q9 EuL0w RsffR Us4lw shopping-start">Начать задание</button></div>
         </article>
 
-        <article class="task-card" data-key="transport">
+        <article class="task-card" data-key="transport" data-goal="5" data-unit="категорий">
           <p class="task-period"><img src="rewards/icons/calendar.svg" alt="">до 30 ноября</p>
-          <img class="task-art" src="assets/124b0fd0508ae7e6aeea.webp" alt="">
-          <h2 class="Eoj27">3% кэшбэка на&nbsp;транспорт</h2>
+          <span class="task-art transport-art" aria-hidden="true"><img src="assets/124b0fd0508ae7e6aeea.webp" alt="">
+            <img src="assets/33466f29b40e8080eae6.png" alt="">
+            <img src="assets/c91bf7f69726f75ccb08.webp" alt="">
+            <img src="assets/9931c53ff6a0c0a2bdcc.webp" alt="">
+            <img src="assets/4a8ba685d5e0bb2b51f5.webp" alt="">
+          </span>
+          <h2 class="Eoj27"><a class="task-action" href="task-categories.html">3% кэшбэка на&nbsp;транспорт</a></h2>
           <p class="task-condition LMSfO">Совершите покупки от&nbsp;300&nbsp;₽ в&nbsp;5&nbsp;разных категориях</p>
-          <a class="uQ7q9 EuL0w RsffR Us4lw task-action" href="task-categories.html" aria-label="Начать задание на покупки в 5 категориях">Начать задание</a>
+          <div class="shopping-slot" aria-live="polite"><button type="button" class="uQ7q9 EuL0w RsffR Us4lw shopping-start">Начать задание</button></div>
         </article>
 
-        <article class="task-card" data-key="entertainment">
+        <article class="task-card" data-key="entertainment" data-goal="20" data-unit="дней">
           <p class="task-period"><img src="rewards/icons/calendar.svg" alt="">до 30 ноября</p>
           <img class="task-art" src="assets/b15ca46b6dae60fc875e.webp" alt="">
-          <h2 class="Eoj27">2,5% кэшбэка на&nbsp;развлечения</h2>
-          <p class="task-condition LMSfO">Держите 10&nbsp;000&nbsp;₽ <br>на&nbsp;текущих&nbsp;счетах 20&nbsp;дней</p>
-          <a class="uQ7q9 EuL0w RsffR Us4lw task-action" href="task-balance.html" aria-label="Начать задание на остаток на счетах">Начать задание</a>
+          <h2 class="Eoj27"><a class="task-action" href="task-balance.html">2,5% кэшбэка на&nbsp;развлечения</a></h2>
+          <p class="task-condition LMSfO">Держите 10&nbsp;000&nbsp;₽ на&nbsp;текущих счетах любые 20&nbsp;дней</p>
+          <div class="shopping-slot" aria-live="polite"><button type="button" class="uQ7q9 EuL0w RsffR Us4lw shopping-start">Начать задание</button></div>
         </article>
       </section>
     </main>
 
-    <dialog class="task-sheet" aria-labelledby="task-title">
-      <form method="dialog"><button aria-label="Закрыть">×</button></form>
-      <img class="sheet-art" alt="">
-      <h2 class="Eoj27" id="task-title"></h2>
-      <p class="task-period"></p>
-      <p class="task-condition LMSfO"></p>
-      <button class="uQ7q9 YzjDN RsffR Us4lw sheet-submit" type="button"></button>
-    </dialog>
     <dialog class="task-search" aria-labelledby="search-title">
       <form method="dialog"><button aria-label="Закрыть">×</button></form>
       <h2 class="Eoj27" id="search-title">Поиск заданий</h2>

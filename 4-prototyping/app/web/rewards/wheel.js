@@ -38,8 +38,10 @@
     for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
   }
   function selectMode(mode) {
+    const wasStarted = shoppingState.started;
     shoppingState.setMode(mode);
     renderMode();
+    if (!wasStarted && shoppingState.started) revealShoppingProgress(progress);
     const url = new URL(location.href);
     url.searchParams.set('started', shoppingState.started ? '1' : '0');
     if (mode === 'banner') url.searchParams.set('banner', '1');

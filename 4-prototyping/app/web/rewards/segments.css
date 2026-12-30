@@ -1,0 +1,35 @@
+.task-segments {
+  display: flex;
+  gap: var(--h-gap-4);
+  width: 100%;
+  height: var(--h-gap-8);
+}
+.task-segments > span {
+  flex: 1 1 0;
+  border-radius: var(--h-border-radius-pill);
+  background: var(--h-color-light-neutral-500);
+  position: relative;
+  overflow: hidden;
+}
+.task-segments > span:last-child::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 8px;
+  background: conic-gradient(#9da3ae 25%, white 0 50%, #9da3ae 0 75%, white 0) 0 0 / 4px 4px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .show-task-progress { animation: show-task-progress .36s ease-out; }
+}
+@keyframes show-task-progress {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+[data-test-id="quest-card"] [hidden],
+[data-test-id="quest-date-info"] [hidden] { display: none; }
+[data-test-id="quest-card"] button.segment-start {
+  margin-top: var(--h-gap-16);
+  border: none;
+  border-radius: var(--h-border-radius-16);
+  cursor: pointer;
+}
