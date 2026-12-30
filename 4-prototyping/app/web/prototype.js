@@ -12,38 +12,8 @@ function routeText(text, page) {
   }
 }
 for (const [label,page] of Object.entries({'Главный':'home','Выгода':'benefits','История':'history','Задания и награды':'tasks','Выберите категории':'cashback','+1 категория кэшбэка':'cashback','Готово':'benefits','К покупкам':'history'})) routeText(label,page);
-// Keep the archived card template, progress indicators and Swiper behavior.
 if (screen === 'benefits') {
-  const track = document.querySelector('[data-test-id="gamification-carousel"] .swiper-wrapper');
-  const [wheel, food, transport, balance] = track.children;
-  const poison = food.cloneNode(true);
-  food.classList.remove('swiper-slide-next');
-  track.insertBefore(poison, food);
-  const cards = [
-    [poison, 'tasks.html?task=poison', '3%', 'кэшбэка на украшения Poison Drop', 'За оплату 3 поездок на такси от 700 ₽'],
-    [food, 'tasks.html?task=food', '3%', 'кэшбэка на фастфуд', 'За оплату 3 поездок на такси от 700 ₽ каждая'],
-    [transport, 'task-categories.html', '3%', 'кэшбэка на транспорт', 'За покупки в 5 категориях от 300 ₽'],
-    [balance, 'task-balance.html', '2,5%', 'кэшбэка на развлечения', 'За 10 000 ₽ на текущих счетах 20 дней'],
-  ];
-  poison.querySelector('img').src = 'assets/6874e03872b8816ee5f9.webp';
-  for (const [slide, destination, prize, subject, condition] of cards) {
-    const card = slide.querySelector('[data-test-id="gamification-quest-card"]');
-    slide.style.width = 'min(378.666667px, 100%)';
-    card.querySelector('.eoehm').textContent = prize;
-    card.querySelector('.Y3DfV').textContent = subject;
-    card.querySelector('.GOT1r').textContent = condition;
-    const art = card.querySelector('[role="button"]');
-    art.removeAttribute('role');
-    art.removeAttribute('tabindex');
-    card.setAttribute('role','link');
-    card.tabIndex = 0;
-    card.style.cursor = 'pointer';
-    card.addEventListener('click', () => { location.href = destination; });
-    card.addEventListener('keydown', event => { if (event.key === 'Enter') card.click(); });
-  }
-  wheel.style.width = 'min(378.666667px, 100%)';
-  wheel.innerHTML = '<article class="task-card shopping-teaser" data-key="shopping" data-test-id="gamification-quest-card"></article>';
-  mountShoppingCard(wheel.firstElementChild);
+  mountShoppingCard(document.querySelector('.shopping-teaser'));
 }
 for (const el of document.querySelectorAll('[data-test-id="backward-button-layout-root"],button[title="Назад"]')) el.dataset.back = 'true';
 let selected = screen === 'cashback-selected';

@@ -96,11 +96,11 @@ for name,arc in archives.items():
         webp=Path(img['src']).with_suffix('.webp')
         if (OUT/webp).is_file():img['src']=str(webp)
     if name=='benefits':
-        first=soup.select_one('[data-test-id="gamification-quest-card"] img')
-        if first:first['src']='rewards/wheel.webp'
-        soup.head.append(soup.new_tag('link',rel='stylesheet',href='rewards/shopping-card.css?v=wheel6'))
+        carousel=soup.select_one('[data-test-id="gamification-carousel"]')
+        carousel.replace_with(soup.new_tag('article',attrs={'class':'task-card shopping-teaser','data-key':'shopping','data-test-id':'gamification-quest-card'}))
+        soup.head.append(soup.new_tag('link',rel='stylesheet',href='rewards/shopping-card.css?v=wheel7'))
         soup.head.append(soup.new_tag('script',src='rewards/shopping-state.js?v=wheel6',defer=True))
-    script=soup.new_tag('script',src='prototype.js?v=wheel6',defer=True);soup.head.append(script)
+    script=soup.new_tag('script',src='prototype.js?v=wheel7',defer=True);soup.head.append(script)
     soup.head.append(soup.new_tag('link',rel='stylesheet',href='device/runtime.css?v=benefits3'))
     soup.head.append(soup.new_tag('script',src='device/preview.js?v=frame4'))
     soup.body['data-screen']=name
