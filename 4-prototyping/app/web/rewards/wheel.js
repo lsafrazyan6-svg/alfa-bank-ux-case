@@ -36,33 +36,33 @@
     const colors = ['#FF0D46', '#4DBCF5', '#FFC000', '#FF641A', '#A1F83D', '#5138EF', '#F394E4'];
     // Phase, arc and reach are staggered so the curl silhouettes separate as the burst opens.
     const ribbons = [
-      { angle: -1.27, reach: 208, length: 70, bend: 1.21, phase: 1.3, color: colors[0], rest: [239, 102, -.83] },
-      { angle: -.52, reach: 232, length: 65, bend: -.95, phase: 2.8, color: colors[1], rest: [327, 141, -.48] },
-      { angle: 2.73, reach: 225, length: 67, bend: 1.37, phase: 1.7, color: colors[2], rest: [96, 154, 2.89] },
-      { angle: 1.33, reach: 200, length: 54, bend: 1.18, phase: 1.1, color: colors[3] },
-      { angle: -2.62, reach: 153, length: 38, bend: -.66, phase: .5, color: colors[4] },
-      { angle: 2.02, reach: 194, length: 62, bend: -1.27, phase: 2, color: colors[5], rest: [145, 206, .24] },
-      { angle: .69, reach: 228, length: 77, bend: .95, phase: 3.5, color: colors[6], rest: [258, 195, .76] },
+      { angle: -1.27, reach: 208, length: 63, bend: 1.21, phase: 1.3, color: colors[0], rest: [238, 92, -.83] },
+      { angle: -.52, reach: 232, length: 58, bend: -.95, phase: 2.8, color: colors[1], rest: [351, 120, -.48] },
+      { angle: 2.73, reach: 225, length: 60, bend: 1.37, phase: 1.7, color: colors[2], rest: [77, 142, 2.89] },
+      { angle: 1.33, reach: 200, length: 48, bend: 1.18, phase: 1.1, color: colors[3], rest: [391, 254, -1.2] },
+      { angle: -2.62, reach: 153, length: 35, bend: -.66, phase: .5, color: colors[4], rest: [9, 203, -.79] },
+      { angle: 2.02, reach: 194, length: 56, bend: -1.27, phase: 2, color: colors[5], rest: [134, 220, .32] },
+      { angle: .69, reach: 228, length: 65, bend: .95, phase: 3.5, color: colors[6], rest: [273, 209, .77] },
     ].map((ribbon, index) => ({
-      ...ribbon, shape: 'ribbon', delay: .069 + index * .006, width: index === 4 ? 5.6 : 7.5
+      ...ribbon, shape: 'ribbon', delay: .069 + index * .006, width: index === 4 ? 4.6 : 6.3
     }));
     // The paper shares the source point and is seeded for repeatable takes and replays.
-    const paperRest = {
-      0: [84, 96, .31],
-      1: [170, 122, -.69],
-      2: [307, 192, -.53],
-      3: [94, 200, -.36],
-      5: [258, 142, 1.13],
-      6: [207, 203, -.46],
-    };
-    const papers = Array.from({ length: 19 }, (_, index) => {
+    const paperRest = [
+      [28, 61, .32], [135, 85, -.69], [314, 65, -.51], [174, 112, .22], [288, 105, -.34],
+      [3, 119, .81], [109, 113, -.3], [391, 83, .65], [26, 165, -.8], [139, 155, .51],
+      [204, 147, 1.12], [291, 154, -.34], [400, 160, .31], [63, 193, 1.13], [179, 191, -.46],
+      [338, 186, .81], [47, 232, -.42], [216, 229, .21], [326, 233, -.6], [14, 273, .61],
+      [86, 265, -.58], [329, 277, .31], [384, 303, -.78], [11, 320, .95], [399, 333, -.82],
+      [63, 356, .62], [121, 373, -.52], [231, 367, .31], [318, 375, -.38],
+    ];
+    const papers = Array.from({ length: 43 }, (_, index) => {
       const phase = index * 2.39996;
       return {
         phase,
         angle: phase + .26 * Math.sin(index * 1.21),
-        reach: 91 + (index * 67 % 132),
-        length: 11 + (index * 7 % 10),
-        width: 7 + (index * 3 % 8),
+        reach: 108 + (index * 67 % 160),
+        length: 8 + (index * 7 % 10),
+        width: 6 + (index * 3 % 7),
         delay: .036 + (index * 7 % 57) / 1000,
         shape: ['paper', 'oval', 'triangle'][index % 3],
         color: colors[(index * 3 + 1) % colors.length],
@@ -160,6 +160,8 @@
     const particles = confettiParticles();
     const designWidth = 402;
     const duration = 1.47;
+    const header = hero.querySelector('header');
+    const labels = [hero.querySelector('.wheel-completed-label'), hero.querySelector('h2')];
     let frameRequest;
     let started;
     let resting = motionPreference.matches;
@@ -171,7 +173,9 @@
       cancelConfetti = undefined;
     };
     function render(time) {
-      const resolution = Math.round(confetti.getBoundingClientRect().width * window.devicePixelRatio);
+      const bounds = confetti.getBoundingClientRect();
+      if (!bounds.width) return;
+      const resolution = Math.round(bounds.width * window.devicePixelRatio);
       if (resolution && confetti.width !== resolution) {
         confetti.width = resolution;
         confetti.height = resolution;
@@ -179,7 +183,19 @@
       const scale = confetti.width / designWidth;
       context.setTransform(scale, 0, 0, scale, 0, 0);
       context.clearRect(0, 0, designWidth, designWidth);
+      const units = designWidth / bounds.width;
+      const headerBottom = (header.getBoundingClientRect().bottom - bounds.top) * units;
+      context.save();
+      context.beginPath();
+      context.rect(0, headerBottom, designWidth, designWidth - headerBottom);
+      for (const label of labels) {
+        const rect = label.getBoundingClientRect();
+        context.rect((rect.left - bounds.left - 6) * units, (rect.top - bounds.top - 3) * units,
+          (rect.width + 12) * units, (rect.height + 6) * units);
+      }
+      context.clip('evenodd');
       for (const particle of particles) drawParticle(context, particle, time);
+      context.restore();
     }
     function refreshRest() {
       if (resting) render(duration);
