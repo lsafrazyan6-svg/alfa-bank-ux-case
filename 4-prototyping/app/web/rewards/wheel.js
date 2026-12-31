@@ -44,7 +44,7 @@
       { angle: 2.02, reach: 194, length: 52, bend: -1.27, phase: 2, color: colors[5] },
       { angle: .69, reach: 228, length: 64, bend: .95, phase: 3.5, color: colors[6] },
     ].map((ribbon, index) => ({
-      ...ribbon, shape: 'ribbon', delay: .069 + index * .006, width: index === 4 ? 3.4 : 4.3
+      ...ribbon, shape: 'ribbon', delay: .069 + index * .006, width: index === 4 ? 4.6 : 6
     }));
     // The paper shares the source point and is seeded for repeatable takes and replays.
     const papers = Array.from({ length: 19 }, (_, index) => {
@@ -53,8 +53,8 @@
         phase,
         angle: phase + .26 * Math.sin(index * 1.21),
         reach: 91 + (index * 67 % 132),
-        length: 6 + (index * 7 % 9),
-        width: 4 + (index * 3 % 6),
+        length: 8 + (index * 7 % 9),
+        width: 6 + (index * 3 % 7),
         delay: .036 + (index * 7 % 57) / 1000,
         shape: ['paper', 'oval', 'triangle'][index % 3],
         color: colors[(index * 3 + 1) % colors.length],
@@ -76,7 +76,7 @@
       const x = (t - .5) * length;
       const y = bend * length * (.22 * Math.sin(curve) + .13 * Math.sin(t * 7 - phase));
       const slope = bend * (.814 * Math.cos(curve) + .91 * Math.cos(t * 7 - phase));
-      const width = halfWidth * (.66 + .34 * Math.cos(t * 4 + phase) ** 2);
+      const width = halfWidth * (.8 + .2 * Math.cos(t * 4 + phase) ** 2);
       const normal = width * edge / Math.hypot(1, slope);
       return [x - slope * normal, y + normal];
     }
@@ -112,7 +112,7 @@
       drawRibbon(context, particle, age, opening);
     } else {
       const halfLength = particle.length * opening / 2;
-      const halfWidth = particle.width * opening * (.20 + .80 * Math.abs(Math.cos(particle.phase + 12 * age))) / 2;
+      const halfWidth = particle.width * opening * (.36 + .64 * Math.abs(Math.cos(particle.phase + 12 * age))) / 2;
       if (particle.shape === 'oval') {
         context.ellipse(0, 0, halfLength, halfWidth, 0, 0, 2 * Math.PI);
       } else if (particle.shape === 'triangle') {
