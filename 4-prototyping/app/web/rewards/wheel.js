@@ -33,111 +33,126 @@
   progress.querySelector('.target-amount').textContent = shoppingState.targetLabel;
 
   function confettiParticles() {
-    const colors = ['#FF0D46', '#4DBCF5', '#FFC000', '#FF641A', '#A1F83D', '#5138EF', '#F394E4'];
+    const colors = ['#FF641A', '#5138EF', '#A1F83D', '#F394E4'];
+    // Each ribbon is drawn in the reference's 440px coordinate space. Keyframes
+    // describe its centerline, including the changes between an open bow and a curl.
     const ribbons = [
-      { x: 228, length: 76, turn: 4.9, rest: [238, 92, -.83] },
-      { x: 325, length: 69, turn: -2.1, rest: [351, 120, -.48] },
-      { x: 76, length: 73, turn: 3.6, rest: [77, 142, 2.89] },
-      { x: 397, length: 61, turn: 5.6, rest: [391, 254, -1.2] },
-      { x: 3, length: 58, turn: -2.55, rest: [9, 203, -.79] },
-      { x: 150, length: 74, turn: -4.7, rest: [134, 220, .32] },
-      { x: 281, length: 78, turn: -2.8, rest: [273, 209, .77] },
-      { x: 118, length: 67, turn: 5.1 },
-      { x: 208, length: 72, turn: -2.28 },
-      { x: 353, length: 65, turn: 4.1 },
-    ].map((ribbon, index) => ({
-      ...ribbon,
-      delay: .025 + (index * 117 % 415) / 1000,
-      phase: index * 2.39996,
-      width: 2.4 + (index % 3) * .33,
-      color: colors[index % colors.length],
-    }));
-    const paperRest = [
-      [28, 61, .32], [135, 85, -.69], [314, 65, -.51], [174, 112, .22], [288, 105, -.34],
-      [3, 119, .81], [109, 113, -.3], [391, 83, .65], [26, 165, -.8], [139, 155, .51],
-      [204, 147, 1.12], [291, 154, -.34], [400, 160, .31], [63, 193, 1.13], [179, 191, -.46],
-      [338, 186, .81], [47, 232, -.42], [216, 229, .21], [326, 233, -.6], [14, 273, .61],
-      [86, 265, -.58], [329, 277, .31], [384, 303, -.78], [11, 320, .95], [399, 333, -.82],
-      [63, 356, .62], [121, 373, -.52], [231, 367, .31], [318, 375, -.38],
+      { width: 9.8, color: colors[0], frames: [
+        [0, 195,-112, 193,-82, 202,-56, 218,-39, 242,-33, 266,-44, 277,-62],
+        [.32, 198,-21, 197,22, 208,68, 235,94, 269,101, 296,87, 301,60],
+        [.54, 191,166, 178,121, 173,73, 190,39, 224,30, 276,45, 291,95],
+        [.77, 175,116, 194,175, 218,224, 252,269, 288,299, 330,313, 370,309],
+        [1.03, 303,207, 310,238, 323,268, 343,287, 367,295, 390,285, 391,266],
+        [1.4, 326,224, 338,252, 351,274, 371,288, 394,290, 412,278, 402,260],
+      ] },
+      { width: 9.4, color: colors[1], frames: [
+        [0, 469,-73, 444,-60, 425,-43, 411,-18, 395,9, 383,39, 374,70],
+        [.32, 471,21, 435,34, 409,54, 386,82, 368,115, 351,157, 340,204],
+        [.54, 345,175, 339,215, 337,253, 338,292, 347,328, 363,346, 380,330],
+        [.77, 228,319, 259,306, 289,296, 324,294, 354,299, 377,318, 356,347],
+        [.99, 268,303, 232,315, 204,331, 181,352, 159,379, 143,413, 132,449],
+        [1.22, 145,400, 134,435, 126,473, 123,511, 128,552, 141,585, 162,605],
+        [1.53, 186,532, 197,555, 200,583, 186,606, 162,617, 136,610, 112,588],
+      ], exits: true },
+      { width: 8.1, color: colors[2], frames: [
+        [0, -111,115, -79,129, -53,133, -29,129, -5,121, 14,109, 29,95],
+        [.32, -16,293, 20,302, 61,297, 101,285, 139,270, 172,250, 193,226],
+        [.54, 104,180, 125,158, 149,147, 177,149, 205,169, 206,210, 174,249],
+        [.77, 130,156, 104,178, 95,209, 98,245, 111,282, 126,317, 145,344],
+        [1.06, 65,191, 41,211, 31,238, 33,269, 46,296, 67,316, 84,329],
+        [1.43, 68,206, 41,224, 27,250, 29,278, 39,300, 58,320, 77,333],
+      ] },
+      { width: 8.2, color: colors[3], frames: [
+        [0, -183,-30, -155,-29, -131,-26, -108,-21, -86,-11, -67,2, -52,28],
+        [.32, -117,237, -82,247, -58,250, -31,245, -6,235, 3,211, -15,191],
+        [.54, -24,393, 6,396, 31,392, 56,380, 73,364, 73,340, 28,313],
+        [.77, 64,326, 46,316, 26,315, 11,330, 9,362, 41,419, 92,467],
+        [.99, 53,436, 80,461, 112,480, 152,489, 194,493, 232,485, 268,472],
+        [1.22, 242,379, 264,370, 284,374, 307,392, 318,423, 290,457, 228,488],
+        [1.54, 236,499, 212,492, 192,503, 185,531, 197,558, 225,576, 259,586],
+      ], exits: true },
     ];
-    const papers = Array.from({ length: 40 }, (_, index) => {
+
+    // A small number of longer ticks are interleaved with shorter paper cuts.
+    const paperRest = [
+      [34, 78, .58], [115, 114, -.62], [209, 85, .34], [296, 100, -.52], [405, 122, .74],
+      [193, 161, -.28], [283, 143, .62], [355, 171, 1.15], [15, 205, .39], [126, 207, -.4],
+      [230, 226, .73], [310, 215, -.58], [429, 204, -.77], [106, 291, -.55], [356, 305, .38],
+      [12, 365, .89], [427, 359, -.59], [121, 405, .63], [216, 411, -.58], [329, 396, -.79],
+    ];
+    const papers = Array.from({ length: 30 }, (_, index) => {
       const rest = paperRest[index];
-      const reach = (index * 67 % 40) - 20;
+      const x = rest ? rest[0] + (index * 101 % 96) - 48 : (index * 129 % 446) - 3;
       return {
-        x: rest ? rest[0] + reach : (index * 127 % 414) - 6,
+        x,
+        startY: 103 - index * 37 % 173,
         phase: index * 2.39996,
-        length: 4.4 + (index * 7 % 9) * .58,
-        width: 2.8 + (index * 3 % 7) * .38,
-        delay: (index * 79 % 530) / 1000,
-        color: colors[(index * 3 + 1) % colors.length],
+        length: 8 + index * 7 % 11,
+        width: 4.7 + index * 3 % 4,
+        delay: (index * 73 % 210) / 1000,
+        color: colors[index % colors.length],
         rest,
       };
     });
-    return [...ribbons, ...papers];
+    return { ribbons, papers };
   }
 
-  function drawRibbon(context, particle, progress) {
-    const segments = 26;
-    const unfurl = Math.sin(Math.PI * progress) * (1 - progress);
-    const turn = particle.turn * (.72 + .28 * progress)
-      + 3.1 * unfurl * Math.sin(particle.phase + progress * Math.PI * 2);
-    const step = particle.length * (.72 + .28 * progress) / segments;
-    const points = [[0, 0]];
-    let x = 0;
-    let y = 0;
-    for (let index = 1; index <= segments; index++) {
-      const fraction = (index - .5) / segments;
-      const tangent = turn * (fraction ** 1.58 - .33);
-      x += Math.cos(tangent) * step;
-      y += Math.sin(tangent) * step;
-      points.push([x, y]);
+  function drawRibbon(context, ribbon, time) {
+    const { frames } = ribbon;
+    if (ribbon.exits && time >= frames.at(-1)[0]) return;
+    const next = frames.findIndex(frame => frame[0] > time);
+    const last = frames.at(-1);
+    const from = next < 0 ? last : frames[Math.max(0, next - 1)];
+    const to = next < 0 ? last : frames[next];
+    const phase = from === to ? 0 : (time - from[0]) / (to[0] - from[0]);
+    // Ease to a stop only in the final interval, after the curl has fallen into place.
+    const blend = next === frames.length - 1 && !ribbon.exits ? 1 - (1 - phase) ** 2 : phase;
+    const points = [];
+    for (let index = 1; index < from.length; index += 2) {
+      points.push([
+        from[index] + (to[index] - from[index]) * blend,
+        from[index + 1] + (to[index + 1] - from[index + 1]) * blend,
+      ]);
     }
-    const [centerX, centerY] = points[Math.floor(segments / 2)];
-    context.moveTo(-centerX, -centerY);
-    for (const [pointX, pointY] of points.slice(1)) context.lineTo(pointX - centerX, pointY - centerY);
-    context.strokeStyle = particle.color;
-    context.lineWidth = particle.width;
+    context.beginPath();
+    context.moveTo(...points[0]);
+    // Catmull–Rom controls keep the stroke continuous through the sample points.
+    for (let index = 0; index < points.length - 1; index++) {
+      const [x0, y0] = points[Math.max(0, index - 1)];
+      const [x1, y1] = points[index];
+      const [x2, y2] = points[index + 1];
+      const [x3, y3] = points[Math.min(points.length - 1, index + 2)];
+      context.bezierCurveTo(x1 + (x2 - x0) / 6, y1 + (y2 - y0) / 6,
+        x2 - (x3 - x1) / 6, y2 - (y3 - y1) / 6, x2, y2);
+    }
+    context.strokeStyle = ribbon.color;
+    context.lineWidth = ribbon.width;
     context.stroke();
   }
 
-  function drawParticle(context, particle, time) {
-    const age = time - particle.delay;
-    if (age <= 0) return;
-    const ribbon = Boolean(particle.turn);
-    const [destinationX, destinationY, destinationRotation] = particle.rest
-      || [particle.x + 14 * Math.sin(particle.phase), 449, 0];
-    const fallTime = particle.rest
-      ? .68 + destinationY * .00265 + .19 * (.5 + .5 * Math.cos(particle.phase))
-      : 1.21 + .44 * (.5 + .5 * Math.sin(particle.phase));
+  function drawPaper(context, paper, time) {
+    // The paper that starts inside the frame is visible before the rest of the band enters.
+    const age = Math.max(0, time - paper.delay);
+    if (age === 0 && paper.startY < 56) return;
+    const [destinationX, destinationY, destinationRotation] = paper.rest
+      || [paper.x + 34 * Math.sin(paper.phase), 520, 0];
+    const fallTime = paper.rest ? .72 + destinationY * .0017 : 1.24 + .32 * Math.sin(paper.phase) ** 2;
     const progress = Math.min(1, age / fallTime);
-    if (progress === 1 && !particle.rest) return;
-    // Most of the drop is linear, with the final stretch decelerating into place.
-    const fall = particle.rest && progress > .7
-      ? 1 - (1 - progress) ** 2 / .51
-      : progress / (particle.rest ? .85 : 1);
-    const startY = ribbon ? -29 : -12;
-    const sway = Math.sin(Math.PI * progress) * Math.sin(particle.phase + progress * Math.PI * 2);
-    const x = particle.x + (destinationX - particle.x) * progress + sway * (ribbon ? 17 : 12);
-    const y = startY + (destinationY - startY) * fall;
-    const turn = ribbon
-      ? .57 * Math.sin(particle.phase + age * 3.8)
-      : particle.phase + age * (4.2 + Math.sin(particle.phase) * 2.5);
-    const rotation = destinationRotation + turn * (particle.rest ? 1 - progress : 1);
+    if (progress === 1 && !paper.rest) return;
+    const fall = paper.rest && progress > .7 ? 1 - (1 - progress) ** 2 / .51 : progress / (paper.rest ? .85 : 1);
+    const sway = Math.sin(Math.PI * progress) * Math.sin(paper.phase + progress * Math.PI * 2);
+    const x = paper.x + (destinationX - paper.x) * progress + sway * 17;
+    const y = paper.startY + (destinationY - paper.startY) * fall;
+    const turn = paper.phase + age * (4.2 + Math.sin(paper.phase) * 2.5);
+    const rotation = destinationRotation + turn * (paper.rest ? 1 - progress : 1);
+    const tumble = .42 + .58 * Math.abs(Math.cos(paper.phase + age * 12));
+    const halfWidth = paper.width * (paper.rest ? tumble + (.82 - tumble) * progress : tumble) / 2;
 
     context.save();
     context.translate(x, y);
     context.rotate(rotation);
-    context.beginPath();
-    if (ribbon) {
-      drawRibbon(context, particle, progress);
-    } else {
-      const halfLength = particle.length / 2;
-      const tumble = .42 + .58 * Math.abs(Math.cos(particle.phase + age * 12));
-      const halfWidth = particle.width * (particle.rest ? tumble + (.82 - tumble) * progress : tumble) / 2;
-      context.fillStyle = particle.color;
-      context.rect(-halfLength, -halfWidth, halfLength * 2, halfWidth * 2);
-      context.fill();
-    }
+    context.fillStyle = paper.color;
+    context.fillRect(-paper.length / 2, -halfWidth, paper.length, halfWidth * 2);
     context.restore();
   }
 
@@ -147,9 +162,9 @@
     if (!context) return;
 
     // Original vector shapes based on the supplied downward-shower reference.
-    const particles = confettiParticles();
-    const designWidth = 402;
-    const duration = 2.4;
+    const { ribbons, papers } = confettiParticles();
+    const designWidth = 440;
+    const duration = 1.76;
     const timeScale = Math.min(1, Math.max(.75, hero.getBoundingClientRect().height / 391));
     const header = hero.querySelector('header');
     const labels = [hero.querySelector('.wheel-completed-label'), hero.querySelector('h2')];
@@ -185,7 +200,8 @@
           (rect.width + 12) * units, (rect.height + 6) * units);
       }
       context.clip('evenodd');
-      for (const particle of particles) drawParticle(context, particle, time);
+      for (const ribbon of ribbons) drawRibbon(context, ribbon, time);
+      for (const paper of papers) drawPaper(context, paper, time);
       context.restore();
     }
     function refreshRest() {
