@@ -34,19 +34,24 @@
 
   function confettiParticles() {
     const colors = ['#FF0D46', '#4DBCF5', '#FFC000', '#FF641A', '#A1F83D', '#5138EF', '#F394E4'];
-    // Phase, arc and reach are staggered so the curl silhouettes separate as the burst opens.
     const ribbons = [
-      { angle: -1.27, reach: 208, length: 63, bend: 1.21, phase: 1.3, color: colors[0], rest: [238, 92, -.83] },
-      { angle: -.52, reach: 232, length: 58, bend: -.95, phase: 2.8, color: colors[1], rest: [351, 120, -.48] },
-      { angle: 2.73, reach: 225, length: 60, bend: 1.37, phase: 1.7, color: colors[2], rest: [77, 142, 2.89] },
-      { angle: 1.33, reach: 200, length: 48, bend: 1.18, phase: 1.1, color: colors[3], rest: [391, 254, -1.2] },
-      { angle: -2.62, reach: 153, length: 35, bend: -.66, phase: .5, color: colors[4], rest: [9, 203, -.79] },
-      { angle: 2.02, reach: 194, length: 56, bend: -1.27, phase: 2, color: colors[5], rest: [134, 220, .32] },
-      { angle: .69, reach: 228, length: 65, bend: .95, phase: 3.5, color: colors[6], rest: [273, 209, .77] },
+      { x: 228, length: 76, turn: 4.9, rest: [238, 92, -.83] },
+      { x: 325, length: 69, turn: -2.1, rest: [351, 120, -.48] },
+      { x: 76, length: 73, turn: 3.6, rest: [77, 142, 2.89] },
+      { x: 397, length: 61, turn: 5.6, rest: [391, 254, -1.2] },
+      { x: 3, length: 58, turn: -2.55, rest: [9, 203, -.79] },
+      { x: 150, length: 74, turn: -4.7, rest: [134, 220, .32] },
+      { x: 281, length: 78, turn: -2.8, rest: [273, 209, .77] },
+      { x: 118, length: 67, turn: 5.1 },
+      { x: 208, length: 72, turn: -2.28 },
+      { x: 353, length: 65, turn: 4.1 },
     ].map((ribbon, index) => ({
-      ...ribbon, shape: 'ribbon', delay: .069 + index * .006, width: index === 4 ? 4.6 : 6.3
+      ...ribbon,
+      delay: .025 + (index * 117 % 415) / 1000,
+      phase: index * 2.39996,
+      width: 2.4 + (index % 3) * .33,
+      color: colors[index % colors.length],
     }));
-    // The paper shares the source point and is seeded for repeatable takes and replays.
     const paperRest = [
       [28, 61, .32], [135, 85, -.69], [314, 65, -.51], [174, 112, .22], [288, 105, -.34],
       [3, 119, .81], [109, 113, -.3], [391, 83, .65], [26, 165, -.8], [139, 155, .51],
@@ -55,98 +60,84 @@
       [86, 265, -.58], [329, 277, .31], [384, 303, -.78], [11, 320, .95], [399, 333, -.82],
       [63, 356, .62], [121, 373, -.52], [231, 367, .31], [318, 375, -.38],
     ];
-    const papers = Array.from({ length: 43 }, (_, index) => {
-      const phase = index * 2.39996;
+    const papers = Array.from({ length: 40 }, (_, index) => {
+      const rest = paperRest[index];
+      const reach = (index * 67 % 40) - 20;
       return {
-        phase,
-        angle: phase + .26 * Math.sin(index * 1.21),
-        reach: 108 + (index * 67 % 160),
-        length: 8 + (index * 7 % 10),
-        width: 6 + (index * 3 % 7),
-        delay: .036 + (index * 7 % 57) / 1000,
-        shape: ['paper', 'oval', 'triangle'][index % 3],
+        x: rest ? rest[0] + reach : (index * 127 % 414) - 6,
+        phase: index * 2.39996,
+        length: 4.4 + (index * 7 % 9) * .58,
+        width: 2.8 + (index * 3 % 7) * .38,
+        delay: (index * 79 % 530) / 1000,
         color: colors[(index * 3 + 1) % colors.length],
-        rest: paperRest[index],
+        rest,
       };
     });
     return [...ribbons, ...papers];
   }
 
-  function drawRibbon(context, particle, length, phase, opening) {
-    const bend = particle.bend * (.78 + .24 * Math.sin(phase));
-    const halfWidth = particle.width * opening / 2;
-    const segments = 18;
-
-    function edgePoint(index, edge) {
-      const t = index / segments;
-      const curve = t * 3.7 + phase;
-      const x = (t - .5) * length;
-      const y = bend * length * (.22 * Math.sin(curve) + .13 * Math.sin(t * 7 - phase));
-      const slope = bend * (.814 * Math.cos(curve) + .91 * Math.cos(t * 7 - phase));
-      const width = halfWidth * (.8 + .2 * Math.cos(t * 4 + phase) ** 2);
-      const normal = width * edge / Math.hypot(1, slope);
-      return [x - slope * normal, y + normal];
+  function drawRibbon(context, particle, progress) {
+    const segments = 26;
+    const unfurl = Math.sin(Math.PI * progress) * (1 - progress);
+    const turn = particle.turn * (.72 + .28 * progress)
+      + 3.1 * unfurl * Math.sin(particle.phase + progress * Math.PI * 2);
+    const step = particle.length * (.72 + .28 * progress) / segments;
+    const points = [[0, 0]];
+    let x = 0;
+    let y = 0;
+    for (let index = 1; index <= segments; index++) {
+      const fraction = (index - .5) / segments;
+      const tangent = turn * (fraction ** 1.58 - .33);
+      x += Math.cos(tangent) * step;
+      y += Math.sin(tangent) * step;
+      points.push([x, y]);
     }
-
-    context.moveTo(...edgePoint(0, 1));
-    for (let index = 1; index <= segments; index++) context.lineTo(...edgePoint(index, 1));
-    for (let index = segments; index >= 0; index--) context.lineTo(...edgePoint(index, -1));
-    context.closePath();
+    const [centerX, centerY] = points[Math.floor(segments / 2)];
+    context.moveTo(-centerX, -centerY);
+    for (const [pointX, pointY] of points.slice(1)) context.lineTo(pointX - centerX, pointY - centerY);
+    context.strokeStyle = particle.color;
+    context.lineWidth = particle.width;
+    context.stroke();
   }
 
   function drawParticle(context, particle, time) {
     const age = time - particle.delay;
     if (age <= 0) return;
-    const opening = Math.min(1, age / .13);
-    const outward = 1 - Math.exp(-2.4 * age);
-    const sideDrift = 13 * age * Math.sin(particle.phase + 5 * age);
-    const distance = particle.reach * outward;
-    let x = 201 + Math.cos(particle.angle) * distance + sideDrift;
-    let y = 162 + Math.sin(particle.angle) * distance + 91 * age ** 2;
-    const ribbon = particle.shape === 'ribbon';
-    const fade = particle.rest ? 1 : Math.max(0, Math.min(1, (1.36 - age) / .32));
-    if (fade === 0) return;
-    let rotation = ribbon
-      ? particle.angle + .4 * Math.sin(particle.phase + 4 * age)
-      : particle.phase + (3.2 + Math.sin(particle.phase) * 6) * age;
-    let twist = age;
-    let size = 1 - .42 * Math.min(1, age);
-
-    if (particle.rest) {
-      const [restX, restY, restRotation] = particle.rest;
-      const settle = Math.min(1, age / .97);
-      const progress = 1 - (1 - settle) ** 4;
-      const flutter = Math.sin(settle * 2 * Math.PI) * (1 - settle) ** 2;
-      x = 201 + (restX - 201) * progress + 24 * flutter * Math.sin(particle.phase);
-      y = 162 + (restY - 162) * progress - 44 * Math.sin(Math.PI * settle) * (1 - settle);
-      rotation = restRotation + (rotation - restRotation) * (1 - settle) ** 2;
-      twist = .36 * progress + .17 * flutter;
-      size = 1 - .12 * progress;
-    }
+    const ribbon = Boolean(particle.turn);
+    const [destinationX, destinationY, destinationRotation] = particle.rest
+      || [particle.x + 14 * Math.sin(particle.phase), 449, 0];
+    const fallTime = particle.rest
+      ? .68 + destinationY * .00265 + .19 * (.5 + .5 * Math.cos(particle.phase))
+      : 1.21 + .44 * (.5 + .5 * Math.sin(particle.phase));
+    const progress = Math.min(1, age / fallTime);
+    if (progress === 1 && !particle.rest) return;
+    // Most of the drop is linear, with the final stretch decelerating into place.
+    const fall = particle.rest && progress > .7
+      ? 1 - (1 - progress) ** 2 / .51
+      : progress / (particle.rest ? .85 : 1);
+    const startY = ribbon ? -29 : -12;
+    const sway = Math.sin(Math.PI * progress) * Math.sin(particle.phase + progress * Math.PI * 2);
+    const x = particle.x + (destinationX - particle.x) * progress + sway * (ribbon ? 17 : 12);
+    const y = startY + (destinationY - startY) * fall;
+    const turn = ribbon
+      ? .57 * Math.sin(particle.phase + age * 3.8)
+      : particle.phase + age * (4.2 + Math.sin(particle.phase) * 2.5);
+    const rotation = destinationRotation + turn * (particle.rest ? 1 - progress : 1);
 
     context.save();
     context.translate(x, y);
     context.rotate(rotation);
-    context.globalAlpha = fade * Math.min(1, age / .034);
-    context.fillStyle = particle.color;
     context.beginPath();
     if (ribbon) {
-      drawRibbon(context, particle, particle.length * opening * size, particle.phase + twist * 6.8, opening);
+      drawRibbon(context, particle, progress);
     } else {
-      const halfLength = particle.length * opening / 2;
-      const halfWidth = particle.width * opening * (.36 + .64 * Math.abs(Math.cos(particle.phase + 12 * twist))) / 2;
-      if (particle.shape === 'oval') {
-        context.ellipse(0, 0, halfLength, halfWidth, 0, 0, 2 * Math.PI);
-      } else if (particle.shape === 'triangle') {
-        context.moveTo(-halfLength, -halfWidth);
-        context.lineTo(halfLength, 0);
-        context.lineTo(-halfLength * .65, halfWidth);
-        context.closePath();
-      } else {
-        context.rect(-halfLength, -halfWidth, halfLength * 2, halfWidth * 2);
-      }
+      const halfLength = particle.length / 2;
+      const tumble = .42 + .58 * Math.abs(Math.cos(particle.phase + age * 12));
+      const halfWidth = particle.width * (particle.rest ? tumble + (.82 - tumble) * progress : tumble) / 2;
+      context.fillStyle = particle.color;
+      context.rect(-halfLength, -halfWidth, halfLength * 2, halfWidth * 2);
+      context.fill();
     }
-    context.fill();
     context.restore();
   }
 
@@ -155,11 +146,11 @@
     const context = confetti.getContext('2d');
     if (!context) return;
 
-    // Original vector shapes, with movement referenced from Confetti loop by risezq.
-    // https://rive.app/community/files/15365-29007-confetti-loop/
+    // Original vector shapes based on the supplied downward-shower reference.
     const particles = confettiParticles();
     const designWidth = 402;
-    const duration = 1.47;
+    const duration = 2.4;
+    const timeScale = Math.min(1, Math.max(.75, hero.getBoundingClientRect().height / 391));
     const header = hero.querySelector('header');
     const labels = [hero.querySelector('.wheel-completed-label'), hero.querySelector('h2')];
     let frameRequest;
@@ -202,7 +193,7 @@
     }
     function draw(now) {
       started ??= now;
-      const time = Math.min(duration, (now - started) / 1000);
+      const time = Math.min(duration, (now - started) / (1000 * timeScale));
       render(time);
       resting = time >= duration;
       if (!resting) frameRequest = requestAnimationFrame(draw);
