@@ -1,6 +1,11 @@
 // DOM version of mobile-app/src/mobile/{PhoneFrame,components,geometry}.
 (() => {
   const root = document.documentElement;
+  if (document.currentScript.hasAttribute('data-screen-view')
+      && new URLSearchParams(location.search).get('view') === 'screen') {
+    root.classList.add('wheel-clean-preview');
+    return;
+  }
   // Only fade the app. The desktop bezel and prototype controls stay in place.
   const embedded = window !== top;
   if (embedded || !matchMedia('(min-width: 740px) and (hover: hover) and (pointer: fine)').matches) {
