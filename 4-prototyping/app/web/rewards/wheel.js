@@ -24,6 +24,11 @@
   const screen = document.querySelector('.wheel-screen');
   const confetti = hero.querySelector('.wheel-confetti');
   const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+  const confettiColors = ['#FF641A', '#5138EF', '#A1F83D', '#F394E4'];
+  const finishRibbons = new Map([
+    [-1, { width: 7.3, start: [-35, 41], curves: [[-31, 14, -9, -11, 17, -17], [29, -21, 39, -21, 49, -18]] }],
+    [-2, { width: 7.8, start: [-55, 12], curves: [[-22, 29, 26, 23, 30, 5], [34, -15, 12, -34, -5, -39]] }],
+  ]);
   let completed = new URLSearchParams(location.search).get('completed') === '1';
   let cancelConfetti;
   bar.max = shoppingState.goal;
@@ -32,23 +37,94 @@
   progress.querySelector('.current-amount').textContent = shoppingState.currentLabel;
   progress.querySelector('.target-amount').textContent = shoppingState.targetLabel;
 
+  function drawSmoothRibbon(context, points) {
+    const count = points.length;
+    const pointAt = index => points[(index + count) % count];
+    const weights = [1, 6, 15, 20, 15, 6, 1];
+    // Square-cut ends have sharply angled corners. Keep those points and
+    // smooth the lower-amplitude changes along the extracted ribbon edge.
+    const corners = points.map(([x, y], index) => {
+      const [beforeX, beforeY] = pointAt(index - 1);
+      const [afterX, afterY] = pointAt(index + 1);
+      const inX = x - beforeX, inY = y - beforeY;
+      const outX = afterX - x, outY = afterY - y;
+      const isConvex = inX * outY - inY * outX > 0;
+      if (!isConvex || inX * outX + inY * outY > .22 * Math.hypot(inX, inY) * Math.hypot(outX, outY)) return false;
+      const [earlierX, earlierY] = pointAt(index - 2);
+      const [laterX, laterY] = pointAt(index + 2);
+      const chordInX = x - earlierX, chordInY = y - earlierY;
+      const chordOutX = laterX - x, chordOutY = laterY - y;
+      return chordInX * chordOutX + chordInY * chordOutY
+        < .25 * Math.hypot(chordInX, chordInY) * Math.hypot(chordOutX, chordOutY);
+    });
+    const curve = points.map((point, index) => {
+      if (corners[index]) return point;
+      const samples = Array(7).fill(point);
+      for (const direction of [-1, 1]) {
+        let position = index + direction;
+        for (let step = 1; step <= 3; step++) {
+          samples[3 + direction * step] = pointAt(position);
+          if (!corners[(position + count) % count]) position += direction;
+        }
+      }
+      return point.map((_, axis) => weights.reduce((sum, weight, i) => sum + weight * samples[i][axis], 0) / 64);
+    });
+    context.moveTo(...curve[0]);
+    for (let index = 0; index < count; index++) {
+      const next = (index + 1) % count;
+      const [x0, y0] = curve[(index - 1 + count) % count];
+      const [x1, y1] = curve[index];
+      const [x2, y2] = curve[next];
+      const [x3, y3] = curve[(index + 2) % count];
+      const startX = corners[index] ? (x2 - x1) / 3 : (x2 - x0) / 6;
+      const startY = corners[index] ? (y2 - y1) / 3 : (y2 - y0) / 6;
+      const endX = corners[next] ? (x2 - x1) / 3 : (x3 - x1) / 6;
+      const endY = corners[next] ? (y2 - y1) / 3 : (y3 - y1) / 6;
+      context.bezierCurveTo(x1 + startX, y1 + startY, x2 - endX, y2 - endY, x2, y2);
+    }
+  }
+
+  function drawFinishingRibbon(context, ribbon, color, x, y) {
+    context.save();
+    context.translate(x, y);
+    context.beginPath();
+    context.moveTo(...ribbon.start);
+    for (const controls of ribbon.curves) context.bezierCurveTo(...controls);
+    context.strokeStyle = color;
+    context.lineWidth = ribbon.width;
+    context.lineCap = 'butt';
+    context.stroke();
+    context.restore();
+  }
+
   function drawConfettiShape(context, shape, next, blend, dx = 0, dy = 0) {
-    const colors = ['#FF641A', '#5138EF', '#A1F83D', '#F394E4'];
     const x = shape[2] + dx + (next[2] - shape[2]) * blend;
     const y = shape[3] + dy + (next[3] - shape[3]) * blend;
+    const color = confettiColors[shape[1]];
+    const arc = finishRibbons.get(shape[0]);
+    if (arc) {
+      drawFinishingRibbon(context, arc, color, x, y);
+      return;
+    }
     context.beginPath();
     for (let loop = 4; loop < shape.length; loop++) {
       const path = shape[loop];
       const following = next[loop]?.length === path.length ? next[loop] : path;
+      const points = [];
       for (let index = 0; index < path.length; index += 2) {
         const pointX = x + (path[index] + (following[index] - path[index]) * blend) / 2;
         const pointY = y + (path[index + 1] + (following[index + 1] - path[index + 1]) * blend) / 2;
-        if (index === 0) context.moveTo(pointX, pointY);
-        else context.lineTo(pointX, pointY);
+        points.push([pointX, pointY]);
+      }
+      if (path.length >= 120) {
+        drawSmoothRibbon(context, points);
+      } else {
+        context.moveTo(...points[0]);
+        for (let index = 1; index < points.length; index++) context.lineTo(...points[index]);
       }
       context.closePath();
     }
-    context.fillStyle = colors[shape[1]];
+    context.fillStyle = color;
     context.fill('evenodd');
   }
 
@@ -68,11 +144,11 @@
       drawConfettiShape(context, shape, next, blend);
     }
 
-    // A few shapes leave the moving band at their actual tracked position.
-    // Continue their last measured movement briefly at a decelerating rate.
-    for (const [start, dx, dy, shape] of heldShapes.values()) {
+    // Shapes either settle from a tracked position or enter from behind the
+    // header as part of the trailing wave. Both coast continuously into place.
+    for (const [start, dx, dy, shape, duration = 18] of heldShapes.values()) {
       if (framePosition < start) continue;
-      const travel = 1 - (1 - Math.min(1, (framePosition - start) / 18)) ** 3;
+      const travel = 1 - (1 - Math.min(1, (framePosition - start) / duration)) ** 3;
       drawConfettiShape(context, shape, shape, 0, dx * travel, dy * travel);
     }
   }
