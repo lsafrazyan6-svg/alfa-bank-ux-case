@@ -26,11 +26,16 @@
   const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
   const confettiColors = ['#FF641A', '#5138EF', '#A1F83D', '#F394E4'];
   const finishRibbons = new Map([
-    [-1, { width: 7.3, start: [-35, 41], curves: [[-31, 14, -9, -11, 17, -17], [29, -21, 39, -21, 49, -18]],
-      startAngle: -.14, restAngle: .61, drift: 18, sideways: 1.63 }],
-    [-2, { width: 7.8, start: [-41.2, 8.8], curves: [[-26.5, 29.1, -6.6, 25.7, 3.9, 10.3],
-      [17, -7.3, 6.9, -35.1, 16.8, -36.8], [23.7, -37.8, 30.5, -23.5, 34.8, -15.8]],
-      startAngle: .18, restAngle: -.54, drift: -23, sideways: .85 }],
+    [-1, { width: 7.3, start: [15.7, -245.6], curves: [
+      [48.7, -229.1, 82.9, -141.1, 81.8, -83.9], [88.6, -13.5, 59, 31.6, 6.6, 61.3],
+      [-26.5, 82.2, -76.6, 74.5, -81.2, 51.4], [-86.9, 16.2, -27.6, 6.3, -2.5, 30.5],
+      [21.4, 55.8, -1.4, 115.2, -45.9, 121.8], [-63, 124, -97.2, 122.9, -125.7, 122.9],
+    ], startAngle: -.14, restAngle: 0, drift: 18, sideways: 1.63 }],
+    [-2, { width: 7.8, start: [-60.7, -140.1], curves: [
+      [-76.7, -133.5, -82.4, -46.6, -71, -20.2], [-60.7, 9.5, -24.2, 28.2, 11.1, 23.8],
+      [35, 21.6, 31.6, -5.9, 5.4, -4.8], [-23.1, -5.9, -74.4, 27.1, -65.3, 53.5],
+      [-52.7, 99.8, -3.7, 144.9, 53.3, 149.3], [71.5, 150.4, 89.7, 149.3, 109.1, 146],
+    ], startAngle: .18, restAngle: 0, drift: -23, sideways: .85 }],
   ]);
   let completed = new URLSearchParams(location.search).get('completed') === '1';
   let cancelConfetti;
@@ -219,8 +224,6 @@
     ]));
     const designWidth = 440;
     const duration = (frames.length - 1) / 60;
-    const header = hero.querySelector('header');
-    const labels = [hero.querySelector('.wheel-completed-label'), hero.querySelector('h2')];
     let frameRequest;
     let started;
     let resting = motionPreference.matches;
@@ -242,19 +245,7 @@
       const scale = confetti.width / designWidth;
       context.setTransform(scale, 0, 0, scale, 0, 0);
       context.clearRect(0, 0, designWidth, designWidth);
-      const units = designWidth / bounds.width;
-      const headerBottom = (header.getBoundingClientRect().bottom - bounds.top) * units;
-      context.save();
-      context.beginPath();
-      context.rect(0, headerBottom, designWidth, designWidth - headerBottom);
-      for (const label of labels) {
-        const rect = label.getBoundingClientRect();
-        context.rect((rect.left - bounds.left - 6) * units, (rect.top - bounds.top - 3) * units,
-          (rect.width + 12) * units, (rect.height + 6) * units);
-      }
-      context.clip('evenodd');
       renderConfettiFrame(context, time, frames, heldShapes);
-      context.restore();
     }
     function refreshRest() {
       if (resting) render(duration);

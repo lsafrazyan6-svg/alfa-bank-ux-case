@@ -244,13 +244,16 @@ body:has(dialog[open]) { overflow: hidden; }
 .completed .wheel-hero header h1 { letter-spacing: -.3px; }
 .completed .wheel-hero h2 {
   position: relative;
+  z-index: 1;
   margin-top: 16px;
   color: #333;
+  background: transparent;
   font-family: "Inter Tight", var(--h-font-family-alfasans), sans-serif;
   letter-spacing: normal;
 }
 .wheel-completed-label {
   position: relative;
+  z-index: 1;
   border-radius: var(--h-border-radius-pill);
   padding: 2px var(--h-gap-8);
   background: #088936;
