@@ -8,9 +8,9 @@
   <link rel="stylesheet" href="assets/fe80d83bae016799c0d5.css">
   <link rel="stylesheet" href="rewards/screen.css">
   <link rel="stylesheet" href="rewards/collection.css?v=states3">
-  <link rel="stylesheet" href="rewards/wheel.css?v=states3">
+  <link rel="stylesheet" href="rewards/wheel.css?v=completed1">
   <script defer src="rewards/shopping-state.js?v=wheel8"></script>
-  <script defer src="rewards/wheel.js?v=wheel8"></script>
+  <script defer src="rewards/wheel.js?v=completed1"></script>
 <link rel="stylesheet" href="device/runtime.css?v=benefits3"><script src="device/preview.js?v=frame4"></script></head>
 <body class="wheel-preview">
   <aside class="reward-mode" aria-labelledby="prototype-states">
@@ -18,15 +18,18 @@
     <button type="button" data-mode="initial" aria-pressed="true">До старта</button>
     <button type="button" data-mode="active" aria-pressed="false">В процессе</button>
     <button type="button" data-mode="banner" aria-pressed="false">С баннером</button>
+    <button type="button" data-mode="completed" aria-pressed="false">Выполнено</button>
   </aside>
   <main class="screen wheel-screen">
     <section class="wheel-hero">
       <img class="wheel-banner" src="rewards/wheel-header.webp" width="402" height="483" alt="" fetchpriority="high">
+      <canvas class="wheel-confetti" width="384" height="384" aria-hidden="true" hidden></canvas>
       <header>
         <a href="tasks.html" class="back" aria-label="Назад к заданиям"><img src="rewards/icons/back-inverted.svg" alt=""></a>
         <h1 class="AR7aD">Задание на покупки</h1>
       </header>
       <p class="wheel-period AR7aD"><img src="rewards/icons/calendar.svg" alt="">С 1 по 30 ноября включительно</p>
+      <p class="wheel-completed-label" hidden>Задание выполнено</p>
       <h2 class="sUa58">До 3&nbsp;000&nbsp;₽ за покупки</h2>
       <div class="wheel-progress" hidden>
         <progress aria-label="Сумма покупок"></progress>
@@ -37,13 +40,17 @@
         </div>
       </div>
     </section>
+    <section class="wheel-prize" aria-labelledby="prize-title" hidden>
+      <h2 id="prize-title">Забирайте приз!</h2>
+      <button type="button" disabled>Крутить барабан</button>
+    </section>
     <section class="samokat" aria-labelledby="offer-title" hidden>
       <h2 id="offer-title">И это зачтётся!</h2>
       <p>Собрали корзину на основе ваших привычных покупок. Сумму заказа учтём в задании</p>
       <button class="uQ7q9 EuL0w RsffR Sbi1J" type="button" aria-haspopup="dialog" aria-controls="offer">Перейти в Самокат</button>
     </section>
     <section class="wheel-content LMSfO" aria-labelledby="terms-title">
-      <p>Потратьте 20&nbsp;000&nbsp;₽ на любые покупки и&nbsp;получите попытку прокрутить барабан с&nbsp;гарантированным денежным призом до&nbsp;3000&nbsp;₽.</p>
+      <p class="wheel-intro">Потратьте 20&nbsp;000&nbsp;₽ на любые покупки и&nbsp;получите попытку прокрутить барабан с&nbsp;гарантированным денежным призом до&nbsp;3000&nbsp;₽.</p>
       <h2 class="ffL_L" id="terms-title">Условия задания</h2>
       <ol>
         <li>Оплачивайте <span class="active-copy" hidden>любые </span>покупки картой Альфа-Банка. Суммы покупок складываются</li>
