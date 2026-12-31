@@ -235,10 +235,12 @@ body:has(dialog[open]) { overflow: hidden; }
 }
 .completed .wheel-hero header {
   z-index: 1;
-  background: rgb(50 50 50 / 27.8%);
-  -webkit-backdrop-filter: blur(1.5px);
-  backdrop-filter: blur(1.5px);
+  color: var(--h-color-light-text-primary);
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
+.completed .wheel-hero .back img { content: url("icons/back.svg"); }
 .completed .wheel-hero header h1 { letter-spacing: -.3px; }
 .completed .wheel-hero h2 {
   position: relative;

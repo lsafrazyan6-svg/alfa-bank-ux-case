@@ -26,8 +26,11 @@
   const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
   const confettiColors = ['#FF641A', '#5138EF', '#A1F83D', '#F394E4'];
   const finishRibbons = new Map([
-    [-1, { width: 7.3, start: [-35, 41], curves: [[-31, 14, -9, -11, 17, -17], [29, -21, 39, -21, 49, -18]] }],
-    [-2, { width: 7.8, start: [-55, 12], curves: [[-22, 29, 26, 23, 30, 5], [34, -15, 12, -34, -5, -39]] }],
+    [-1, { width: 7.3, start: [-35, 41], curves: [[-31, 14, -9, -11, 17, -17], [29, -21, 39, -21, 49, -18]],
+      startAngle: -.14, restAngle: .61, drift: 18, sideways: 1.63 }],
+    [-2, { width: 7.8, start: [-41.2, 8.8], curves: [[-26.5, 29.1, -6.6, 25.7, 3.9, 10.3],
+      [17, -7.3, 6.9, -35.1, 16.8, -36.8], [23.7, -37.8, 30.5, -23.5, 34.8, -15.8]],
+      startAngle: .18, restAngle: -.54, drift: -23, sideways: .85 }],
   ]);
   let completed = new URLSearchParams(location.search).get('completed') === '1';
   let cancelConfetti;
@@ -84,9 +87,10 @@
     }
   }
 
-  function drawFinishingRibbon(context, ribbon, color, x, y) {
+  function drawFinishingRibbon(context, ribbon, color, x, y, rotation) {
     context.save();
     context.translate(x, y);
+    context.rotate(rotation);
     context.beginPath();
     context.moveTo(...ribbon.start);
     for (const controls of ribbon.curves) context.bezierCurveTo(...controls);
@@ -97,13 +101,13 @@
     context.restore();
   }
 
-  function drawConfettiShape(context, shape, next, blend, dx = 0, dy = 0) {
+  function drawConfettiShape(context, shape, next, blend, dx = 0, dy = 0, rotation = 0) {
     const x = shape[2] + dx + (next[2] - shape[2]) * blend;
     const y = shape[3] + dy + (next[3] - shape[3]) * blend;
     const color = confettiColors[shape[1]];
     const arc = finishRibbons.get(shape[0]);
     if (arc) {
-      drawFinishingRibbon(context, arc, color, x, y);
+      drawFinishingRibbon(context, arc, color, x, y, rotation);
       return;
     }
     context.beginPath();
@@ -128,6 +132,53 @@
     context.fill('evenodd');
   }
 
+  function straightenPaper(shape) {
+    const path = shape[4];
+    const points = [];
+    let xx = 0, yy = 0, xy = 0;
+    for (let index = 0; index < path.length; index += 2) {
+      const x = path[index], y = path[index + 1];
+      points.push([x, y]);
+      xx += x * x;
+      yy += y * y;
+      xy += x * y;
+    }
+    const angle = Math.atan2(2 * xy, xx - yy) / 2;
+    const cos = Math.cos(angle), sin = Math.sin(angle);
+    const along = points.map(([x, y]) => x * cos + y * sin);
+    const across = points.map(([x, y]) => y * cos - x * sin);
+    const halfLength = (Math.max(...along) - Math.min(...along)) / 2;
+    const halfWidth = (Math.max(...across) - Math.min(...across)) / 2;
+    const corners = [[-halfLength, -halfWidth], [halfLength, -halfWidth],
+      [halfLength, halfWidth], [-halfLength, halfWidth]];
+    const longSide = Math.max(2, Math.min(points.length / 2 - 2,
+      Math.round(points.length / 2 * halfLength / (halfLength + halfWidth))));
+    const shortSide = points.length / 2 - longSide;
+    const outline = corners.flatMap(([x, y], index) => {
+      const [nextX, nextY] = corners[(index + 1) % 4];
+      const count = index % 2 === 0 ? longSide : shortSide;
+      return Array.from({ length: count }, (_, step) => {
+        const u = x + (nextX - x) * step / count;
+        const v = y + (nextY - y) * step / count;
+        return [u * cos - v * sin, u * sin + v * cos];
+      });
+    });
+
+    // Keep corresponding vertices paired through the last part of the fall.
+    let bestOffset = 0, bestDistance = Infinity;
+    for (let offset = 0; offset < outline.length; offset++) {
+      const distance = points.reduce((sum, [x, y], index) => {
+        const [u, v] = outline[(index + offset) % outline.length];
+        return sum + (x - u) ** 2 + (y - v) ** 2;
+      }, 0);
+      if (distance < bestDistance) {
+        bestOffset = offset;
+        bestDistance = distance;
+      }
+    }
+    return [...shape.slice(0, 4), [...outline.slice(bestOffset), ...outline.slice(0, bestOffset)].flat()];
+  }
+
   function renderConfettiFrame(context, time, frames, heldShapes) {
     // The source has 300 presentation timestamps at 1/60s intervals.
     // The local data retains the first 137 frames; later contours never reach this crop.
@@ -146,10 +197,14 @@
 
     // Shapes either settle from a tracked position or enter from behind the
     // header as part of the trailing wave. Both coast continuously into place.
-    for (const [start, dx, dy, shape, duration = 18] of heldShapes.values()) {
+    for (const [start, dx, dy, shape, duration, finalShape] of heldShapes.values()) {
       if (framePosition < start) continue;
       const travel = 1 - (1 - Math.min(1, (framePosition - start) / duration)) ** 3;
-      drawConfettiShape(context, shape, shape, 0, dx * travel, dy * travel);
+      const ribbon = finishRibbons.get(shape[0]);
+      const drift = Math.sin(Math.PI * travel) * (ribbon?.drift || 0);
+      const sideways = travel ** (ribbon?.sideways || 1);
+      const rotation = ribbon ? ribbon.startAngle + (ribbon.restAngle - ribbon.startAngle) * travel : 0;
+      drawConfettiShape(context, shape, finalShape, travel, dx * sideways + drift, dy * travel, rotation);
     }
   }
 
@@ -159,7 +214,9 @@
     if (!context) return;
 
     const { frames, resting: retained } = shoppingConfettiVectors;
-    const heldShapes = new Map(retained.map(entry => [entry[3][0], entry]));
+    const heldShapes = new Map(retained.map(([start, dx, dy, shape, duration = 18]) => [
+      shape[0], [start, dx, dy, shape, duration, finishRibbons.has(shape[0]) ? shape : straightenPaper(shape)],
+    ]));
     const designWidth = 440;
     const duration = (frames.length - 1) / 60;
     const header = hero.querySelector('header');
